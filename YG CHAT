@@ -1,0 +1,6381 @@
+<!DOCTYPE html><html lang="sw">
+<head>
+<meta charset="UTF-8"><meta name="viewport"
+content="width=device-width,initial-scale=1.0,
+maximum-scale=1.0,user-scalable=no">
+
+<meta name="theme-color" content="#075e54"><title>YG CHAT — Goden & Yasinta</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+  --green:#075e54;
+  --green2:#128c7e;
+  --green3:#25d366;
+  --light:#efeae2;
+  --white:#ffffff;
+  --text:#111111;
+  --muted:#667781;
+  --incoming:#ffffff;
+  --outgoing:#d9fdd3;
+  --border:#e0e0e0;
+  --danger:#e53935;
+  --shadow:0 12px 35px rgba(0,0,0,.16);
+  --soft-shadow:0 4px 18px rgba(0,0,0,.08);
+}
+
+body.dark{
+  --light:#0b141a;
+  --white:#111b21;
+  --text:#e9edef;
+  --muted:#8696a0;
+  --incoming:#202c33;
+  --outgoing:#005c4b;
+  --border:#26343b;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  overflow:hidden;
+}
+
+button,
+input,
+textarea{
+  font-family:inherit;
+}
+
+button{
+  cursor:pointer;
+  border:0;
+}
+
+/* LOGIN */
+
+#loginPage{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at top left,#128c7e55,transparent 40%),
+    radial-gradient(circle at bottom right,#25d36644,transparent 40%),
+    var(--light);
+}
+
+.login-card{
+  width:100%;
+  max-width:390px;
+  padding:34px 25px 28px;
+  border-radius:30px;
+  background:var(--white);
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+
+.logo{
+  width:82px;
+  height:82px;
+  margin:auto;
+  border-radius:50%;
+  background:linear-gradient(135deg,#075e54,#25d366);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  color:white;
+  box-shadow:0 10px 25px #075e5444;
+}
+
+.login-title{
+  font-size:28px;
+  font-weight:800;
+  margin:18px 0 4px;
+}
+
+.login-sub{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:26px;
+}
+
+.input{
+  width:100%;
+  padding:14px 15px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  outline:none;
+  background:var(--light);
+  color:var(--text);
+  margin-bottom:12px;
+}
+
+.input:focus{
+  border-color:var(--green2);
+  box-shadow:0 0 0 3px #128c7e18;
+}
+
+.primary{
+  width:100%;
+  padding:14px;
+  border-radius:15px;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+  font-weight:700;
+  font-size:15px;
+  box-shadow:0 7px 18px #075e5430;
+}
+
+.login-error{
+  color:var(--danger);
+  font-size:13px;
+  min-height:18px;
+  margin:8px 0;
+}
+
+/* APP */
+
+#app{
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+  height:66px;
+  flex-shrink:0;
+  background:linear-gradient(135deg,#075e54,#128c7e);
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:7px 10px;
+  gap:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+  position:relative;
+  z-index:30;
+}
+
+.avatar{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#dfe5e7;
+  flex-shrink:0;
+}
+
+.avatar-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:23px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:white;
+}
+
+.header-info{
+  flex:1;
+  min-width:0;
+}
+
+.header-name{
+  font-weight:700;
+  font-size:16px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.header-status{
+  font-size:11px;
+  opacity:.88;
+  margin-top:3px;
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+
+.icon-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:transparent;
+  color:white;
+  font-size:21px;
+}
+
+.icon-btn:active{
+  background:#ffffff22;
+}
+
+/* PINNED */
+
+#pinnedBar{
+  display:none;
+  min-height:50px;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:7px 12px;
+  align-items:center;
+  gap:9px;
+  cursor:pointer;
+}
+
+#pinnedBar.show{
+  display:flex;
+}
+
+.pin-symbol{
+  color:var(--green2);
+  font-size:18px;
+}
+
+.pinned-info{
+  flex:1;
+  min-width:0;
+}
+
+.pinned-title{
+  font-size:10px;
+  color:var(--green2);
+  font-weight:800;
+  letter-spacing:.3px;
+}
+
+#pinnedText{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:13px;
+  margin-top:2px;
+}
+
+/* CHAT */
+
+#chat{
+  flex:1;
+  overflow-y:auto;
+  padding:10px 5px 14px;
+  background-color:var(--light);
+  background-image:
+    radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);
+  background-size:14px 14px;
+}
+
+body.dark #chat{
+  background-image:
+    radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);
+}
+
+.empty-chat{
+  text-align:center;
+  color:var(--muted);
+  padding:45px 20px;
+  font-size:14px;
+}
+
+.date-separator{
+  display:flex;
+  justify-content:center;
+  margin:10px 0;
+}
+
+.date-separator span{
+  background:#dfe5e7;
+  color:#54656f;
+  padding:5px 10px;
+  border-radius:8px;
+  font-size:11px;
+}
+
+body.dark .date-separator span{
+  background:#26343b;
+  color:#b5c1c7;
+}
+
+/* MESSAGE */
+
+.message-row{
+  display:flex;
+  margin:2px 4px;
+}
+
+.message-row.me{
+  justify-content:flex-end;
+}
+
+.bubble{
+  max-width:78%;
+  padding:7px 9px 5px;
+  border-radius:10px;
+  position:relative;
+  box-shadow:0 1px 1px rgba(0,0,0,.08);
+  min-width:70px;
+}
+
+.message-row.them .bubble{
+  background:var(--incoming);
+  border-top-left-radius:3px;
+}
+
+.message-row.me .bubble{
+  background:var(--outgoing);
+  border-top-right-radius:3px;
+}
+
+.message-text{
+  font-size:14px;
+  line-height:1.4;
+  white-space:pre-wrap;
+  word-break:break-word;
+  padding-right:4px;
+}
+
+.message-meta{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:3px;
+  font-size:10px;
+  color:#667781;
+  margin-top:2px;
+}
+
+body.dark .message-meta{
+  color:#aebac1;
+}
+
+.ticks{
+  color:#53bdeb;
+  font-size:13px;
+}
+
+.edited{
+  font-size:9px;
+  margin-right:2px;
+}
+
+/* REPLY */
+
+.reply-box{
+  border-left:4px solid var(--green2);
+  background:#0000000c;
+  border-radius:6px;
+  padding:5px 7px;
+  margin-bottom:5px;
+}
+
+.reply-name{
+  font-weight:700;
+  color:var(--green2);
+  font-size:11px;
+}
+
+.reply-text{
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* IMAGE */
+
+.msg-image{
+  max-width:240px;
+  max-height:300px;
+  border-radius:8px;
+  display:block;
+  object-fit:cover;
+  cursor:pointer;
+}
+
+/* VOICE */
+
+.voice-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:215px;
+  padding:2px 0;
+}
+
+.voice-play-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--green2);
+  color:white;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.voice-content{
+  flex:1;
+  min-width:0;
+}
+
+.voice-progress{
+  width:100%;
+  height:4px;
+  accent-color:var(--green2);
+  cursor:pointer;
+}
+
+.voice-time{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.voice-audio{
+  display:none;
+}
+
+/* INDICATORS */
+
+.msg-indicators{
+  display:flex;
+  gap:3px;
+  margin-top:3px;
+}
+
+.star-indicator,
+.pin-indicator{
+  font-size:11px;
+}
+
+/* REACTIONS */
+
+.reactions{
+  display:flex;
+  gap:2px;
+  flex-wrap:wrap;
+  margin-top:3px;
+}
+
+.reaction{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:2px 5px;
+  font-size:11px;
+}
+
+/* COMPOSER */
+
+.composer{
+  flex-shrink:0;
+  padding:6px 7px;
+  background:var(--light);
+  display:flex;
+  align-items:flex-end;
+  gap:6px;
+}
+
+.composer-wrap{
+  flex:1;
+  min-height:44px;
+  max-height:120px;
+  border-radius:23px;
+  background:var(--white);
+  display:flex;
+  align-items:flex-end;
+  padding:4px 6px;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+
+.attach-btn,
+.emoji-btn,
+.mic-btn{
+  width:37px;
+  height:37px;
+  background:transparent;
+  color:var(--muted);
+  font-size:21px;
+  flex-shrink:0;
+}
+
+.mic-btn{
+  color:var(--green2);
+}
+
+.mic-btn.recording{
+  color:white;
+  background:var(--danger);
+  border-radius:50%;
+  animation:pulseMic 1s infinite;
+}
+
+@keyframes pulseMic{
+  0%{
+    box-shadow:0 0 0 0 #e5393566;
+  }
+  70%{
+    box-shadow:0 0 0 10px transparent;
+  }
+  100%{
+    box-shadow:0 0 0 0 transparent;
+  }
+}
+
+#messageInput{
+  flex:1;
+  border:0;
+  outline:none;
+  resize:none;
+  max-height:100px;
+  padding:10px 4px;
+  background:transparent;
+  color:var(--text);
+  font-size:14px;
+}
+
+.send-btn{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+  font-size:19px;
+  box-shadow:0 5px 15px #075e5430;
+}
+
+/* RECORDING BAR */
+
+#recordingBar{
+  display:none;
+  flex-shrink:0;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  background:var(--white);
+  border-top:1px solid var(--border);
+}
+
+#recordingBar.show{
+  display:flex;
+}
+
+.recording-dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#e53935;
+  animation:recordPulse 1s infinite;
+  flex-shrink:0;
+}
+
+@keyframes recordPulse{
+  0%,100%{opacity:1}
+  50%{opacity:.35}
+}
+
+.recording-label{
+  flex:1;
+  color:var(--danger);
+  font-size:13px;
+  font-weight:700;
+}
+
+#recordingTimer{
+  font-size:13px;
+  font-weight:700;
+  color:var(--text);
+  min-width:42px;
+  text-align:center;
+}
+
+.record-cancel{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--light);
+  color:var(--danger);
+  font-size:18px;
+}
+
+/* MENUS */
+
+.menu{
+  position:fixed;
+  z-index:1000;
+  background:var(--white);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  min-width:205px;
+  display:none;
+  border:1px solid var(--border);
+}
+
+.menu.show{
+  display:block;
+  animation:menuIn .15s ease;
+}
+
+@keyframes menuIn{
+  from{
+    opacity:0;
+    transform:scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.menu-item{
+  padding:13px 15px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:14px;
+  color:var(--text);
+}
+
+.menu-item:active{
+  background:var(--light);
+}
+
+.menu-item.danger{
+  color:var(--danger);
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.52);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  z-index:900;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.modal{
+  width:100%;
+  max-width:410px;
+  max-height:90vh;
+  overflow:auto;
+  background:var(--white);
+  color:var(--text);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+}
+
+.modal-header{
+  padding:17px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+
+.modal-title{
+  font-size:17px;
+  font-weight:700;
+}
+
+.close{
+  background:transparent;
+  color:var(--muted);
+  font-size:25px;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+}
+
+.close:active{
+  background:var(--light);
+}
+
+.modal-body{
+  padding:18px;
+}
+
+.modal-actions{
+  display:flex;
+  gap:8px;
+  padding:0 18px 18px;
+}
+
+.btn{
+  flex:1;
+  padding:12px;
+  border-radius:13px;
+  font-weight:600;
+}
+
+.btn-cancel{
+  background:var(--light);
+  color:var(--text);
+}
+
+.btn-green{
+  background:var(--green);
+  color:white;
+}
+
+.btn-red{
+  background:var(--danger);
+  color:white;
+}
+
+/* PROFILE */
+
+#profileOverlay{
+  align-items:flex-end;
+  padding:0;
+}
+
+.profile-modal{
+  width:100%;
+  max-width:520px;
+  max-height:92vh;
+  overflow:hidden;
+  border-radius:28px 28px 0 0;
+  background:var(--white);
+  box-shadow:0 -10px 40px rgba(0,0,0,.25);
+  animation:profileUp .22s ease;
+}
+
+@keyframes profileUp{
+  from{transform:translateY(100%)}
+  to{transform:translateY(0)}
+}
+
+.profile-top{
+  position:relative;
+  padding:18px 18px 25px;
+  text-align:center;
+  background:linear-gradient(145deg,#075e54,#128c7e);
+  color:white;
+}
+
+.profile-close{
+  position:absolute;
+  top:10px;
+  right:12px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#ffffff18;
+  color:white;
+  font-size:24px;
+}
+
+.profile-top-label{
+  font-size:11px;
+  font-weight:600;
+  opacity:.8;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.profile-avatar-wrap{
+  position:relative;
+  width:118px;
+  height:118px;
+  margin:auto;
+}
+
+.profile-avatar{
+  width:118px;
+  height:118px;
+  border-radius:50%;
+  object-fit:cover;
+  background:linear-gradient(135deg,#25d366,#075e54);
+  border:4px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 25px rgba(0,0,0,.25);
+  cursor:pointer;
+}
+
+.profile-avatar-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:48px;
+  color:white;
+}
+
+.online-dot{
+  position:absolute;
+  right:4px;
+  bottom:7px;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:#25d366;
+  border:4px solid #128c7e;
+  box-shadow:0 2px 7px rgba(0,0,0,.25);
+}
+
+.change-photo{
+  position:absolute;
+  right:-2px;
+  bottom:3px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:white;
+  color:var(--green);
+  border:3px solid rgba(255,255,255,.7);
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  font-size:17px;
+  z-index:2;
+}
+
+.profile-name{
+  font-size:22px;
+  font-weight:800;
+  margin-top:14px;
+}
+
+.relationship{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-top:7px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:#ffffff1c;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+}
+
+.profile-email{
+  color:#ffffffbb;
+  font-size:11px;
+  margin-top:7px;
+  word-break:break-all;
+}
+
+.profile-content{
+  max-height:calc(92vh - 270px);
+  overflow-y:auto;
+  padding:13px 15px 25px;
+}
+
+.profile-card{
+  background:var(--light);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.profile-card-title{
+  padding:13px 15px 8px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+.profile-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 15px;
+  border-top:1px solid var(--border);
+}
+
+.profile-row-icon{
+  width:39px;
+  height:39px;
+  flex-shrink:0;
+  border-radius:13px;
+  background:var(--white);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  box-shadow:0 2px 7px rgba(0,0,0,.06);
+}
+
+.profile-row-content{
+  flex:1;
+  min-width:0;
+}
+
+.profile-row-title{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+.profile-row-sub{
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+  margin-top:3px;
+  word-break:break-word;
+}
+
+.profile-row-action{
+  color:var(--green2);
+  background:transparent;
+  font-size:12px;
+  font-weight:700;
+}
+
+.profile-status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.profile-status-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#9e9e9e;
+}
+
+.profile-status-dot.online{
+  background:#25d366;
+  box-shadow:0 0 0 3px #25d36622;
+}
+
+.profile-footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding-top:3px;
+}
+
+.profile-footer b{
+  color:var(--green2);
+}
+
+/* SWITCH */
+
+.switch{
+  position:relative;
+  width:46px;
+  height:25px;
+  flex-shrink:0;
+}
+
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.slider{
+  position:absolute;
+  inset:0;
+  cursor:pointer;
+  background:#c8cdd0;
+  border-radius:30px;
+  transition:.2s;
+}
+
+.slider:before{
+  content:"";
+  position:absolute;
+  width:19px;
+  height:19px;
+  left:3px;
+  top:3px;
+  border-radius:50%;
+  background:white;
+  transition:.2s;
+  box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+
+.switch input:checked + .slider{
+  background:var(--green2);
+}
+
+.switch input:checked + .slider:before{
+  transform:translateX(21px);
+}
+
+/* PIN PANEL */
+
+.pinned-modal{
+  align-self:flex-end;
+  margin-bottom:0;
+  border-radius:22px 22px 0 0;
+  max-height:75vh;
+}
+
+.pinned-item{
+  padding:12px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+
+.pinned-item:active{
+  background:var(--light);
+}
+
+.pinned-item-main{
+  flex:1;
+  min-width:0;
+}
+
+.pinned-sender{
+  color:var(--green2);
+  font-weight:700;
+  font-size:12px;
+}
+
+.pinned-preview{
+  font-size:13px;
+  margin-top:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.pinned-date{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.unpin-btn{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:var(--light);
+  color:var(--green2);
+}
+
+/* SEARCH */
+
+.search-box{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:66px;
+  background:var(--green);
+  display:none;
+  align-items:center;
+  gap:7px;
+  padding:8px;
+  z-index:40;
+}
+
+.search-box.show{
+  display:flex;
+}
+
+.search-input{
+  flex:1;
+  border:0;
+  outline:none;
+  border-radius:22px;
+  padding:12px 15px;
+  background:white;
+  color:#111;
+}
+
+.search-count{
+  color:white;
+  font-size:11px;
+  min-width:35px;
+  text-align:center;
+}
+
+/* TOAST */
+
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:75px;
+  transform:translateX(-50%) translateY(20px);
+  background:#222;
+  color:white;
+  padding:10px 15px;
+  border-radius:20px;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:3000;
+  max-width:90%;
+  text-align:center;
+}
+
+#toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* LOADER */
+
+#loader{
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.loader-box{
+  background:var(--white);
+  color:var(--text);
+  padding:22px 30px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.spinner{
+  width:35px;
+  height:35px;
+  border:4px solid #ddd;
+  border-top-color:var(--green);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:auto auto 10px;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* IMAGE VIEWER */
+
+#imageViewer{
+  background:rgba(0,0,0,.92);
+}
+
+.viewer-img{
+  max-width:95%;
+  max-height:85%;
+  object-fit:contain;
+}
+
+.viewer-close{
+  position:absolute;
+  top:15px;
+  right:15px;
+  color:white;
+  font-size:30px;
+  background:transparent;
+}
+
+/* FILE */
+
+#fileInput{
+  display:none;
+}
+
+/* TYPING */
+
+.typing{
+  display:none;
+  padding:3px 15px 7px;
+  color:var(--muted);
+  font-size:11px;
+  background:var(--light);
+}
+
+.typing.show{
+  display:block;
+}
+
+@media(max-width:600px){
+
+  .profile-modal{
+    max-height:94vh;
+    border-radius:27px 27px 0 0;
+  }
+
+  .profile-content{
+    max-height:calc(94vh - 275px);
+  }
+
+}
+
+@media(max-width:360px){
+
+  .header{
+    gap:7px;
+  }
+
+  .header-name{
+    font-size:14px;
+  }
+
+  .icon-btn{
+    width:36px;
+    height:36px;
+    font-size:19px;
+  }
+
+  .bubble{
+    max-width:84%;
+  }
+
+  .voice-box{
+    min-width:185px;
+  }
+
+}
+
+</style></head><body><!-- LOGIN --><section id="loginPage">  <div class="login-card"><div class="logo">💚</div>
+
+<div class="login-title">
+  YG CHAT
+</div>
+
+<div class="login-sub">
+  Private chat ya Goden & Yasinta
+</div>
+
+<input
+  id="loginEmail"
+  class="input"
+  type="email"
+  placeholder="Email">
+
+<input
+  id="loginPassword"
+  class="input"
+  type="password"
+  placeholder="Password">
+
+<div id="loginError" class="login-error"></div>
+
+<button id="loginBtn" class="primary">
+  Ingia
+</button>
+
+  </div></section><!-- APP --><section id="app">  <header class="header"><div id="headerAvatarBox">
+  <div class="avatar avatar-placeholder">
+    👩
+  </div>
+</div>
+
+<div class="header-info">
+
+  <div id="headerName" class="header-name">
+    YG CHAT
+  </div>
+
+  <div id="headerStatus" class="header-status">
+    offline
+  </div>
+
+</div>
+
+<div class="header-actions">
+
+  <button id="searchBtn" class="icon-btn">
+    🔍
+  </button>
+
+  <button id="themeBtn" class="icon-btn">
+    🌙
+  </button>
+
+  <button id="menuBtn" class="icon-btn">
+    ⋮
+  </button>
+
+</div>
+
+  </header>  <!-- SEARCH -->  <div id="searchBox" class="search-box"><button id="closeSearch" class="icon-btn">
+  ←
+</button>
+
+<input
+  id="searchInput"
+  class="search-input"
+  placeholder="Tafuta ujumbe...">
+
+<div id="searchCount" class="search-count">
+  0
+</div>
+
+  </div>  <!-- PINNED -->  <div id="pinnedBar"><div class="pin-symbol">
+  📌
+</div>
+
+<div class="pinned-info">
+
+  <div class="pinned-title">
+    PINNED MESSAGE
+  </div>
+
+  <div id="pinnedText">
+    -
+  </div>
+
+</div>
+
+<div>›</div>
+
+  </div>  <!-- CHAT -->  <main id="chat"><div id="emptyChat" class="empty-chat">
+  Anza mazungumzo ❤️
+</div>
+
+  </main>  <!-- TYPING -->  <div id="typing" class="typing">
+    anaandika...
+  </div>  <!-- RECORDING -->  <div id="recordingBar"><div class="recording-dot"></div>
+
+<div class="recording-label">
+  Inarekodi voice...
+</div>
+
+<div id="recordingTimer">
+  0:00
+</div>
+
+<button
+  id="cancelRecording"
+  class="record-cancel">
+
+  ×
+
+</button>
+
+  </div>  <!-- COMPOSER -->  <footer class="composer"><div class="composer-wrap">
+
+  <button
+    id="attachBtn"
+    class="attach-btn">
+
+    📎
+
+  </button>
+
+  <button
+    id="emojiBtn"
+    class="emoji-btn">
+
+    😊
+
+  </button>
+
+  <textarea
+    id="messageInput"
+    rows="1"
+    placeholder="Andika ujumbe..."></textarea>
+
+  <button
+    id="micBtn"
+    class="mic-btn"
+    title="Voice note">
+
+    🎙️
+
+  </button>
+
+</div>
+
+<button
+  id="sendBtn"
+  class="send-btn">
+
+  ➤
+
+</button>
+
+  </footer></section><!-- MAIN MENU --><div id="mainMenu" class="menu">  <div id="profileMenuItem" class="menu-item">
+    👤 Profile
+  </div>  <div id="pinnedMenuItem" class="menu-item">
+    📌 Pinned messages
+  </div>  <div id="themeMenuItem" class="menu-item">
+    🌙 Dark mode
+  </div>  <div id="logoutMenuItem" class="menu-item danger">
+    🚪 Logout
+  </div></div><!-- MESSAGE MENU --><div id="messageMenu" class="menu">  <div id="replyItem" class="menu-item">
+    ↩️ Jibu
+  </div>  <div id="copyItem" class="menu-item">
+    📋 Copy
+  </div>  <div id="pinItem" class="menu-item">
+    📌 Pin
+  </div>  <div id="starItem" class="menu-item">
+    ⭐ Star
+  </div>  <div id="reactItem" class="menu-item">
+    ❤️ React
+  </div>  <div id="editItem" class="menu-item">
+    ✏️ Edit
+  </div>  <div id="deleteMeItem" class="menu-item danger">
+    🗑️ Delete for me
+  </div>  <div id="deleteEveryoneItem" class="menu-item danger">
+    🗑️ Delete for everyone
+  </div></div><!-- PROFILE --><div id="profileOverlay" class="overlay">  <div class="profile-modal"><div class="profile-top">
+
+  <button id="closeProfile" class="profile-close">
+    ×
+  </button>
+
+  <div class="profile-top-label">
+    MY PROFILE
+  </div>
+
+  <div class="profile-avatar-wrap">
+
+    <img
+      id="profileAvatar"
+      class="profile-avatar"
+      src=""
+      alt="Profile">
+
+    <div
+      id="profileAvatarPlaceholder"
+      class="profile-avatar profile-avatar-placeholder">
+
+      👨
+
+    </div>
+
+    <div id="profileOnlineDot" class="online-dot"></div>
+
+    <button
+      id="changePhotoBtn"
+      class="change-photo">
+
+      📷
+
+    </button>
+
+  </div>
+
+  <div id="profileDisplayName" class="profile-name">
+    Goden
+  </div>
+
+  <div id="profileRelationship" class="relationship">
+    ❤️ My Husband
+  </div>
+
+  <div id="profileEmail" class="profile-email">
+    -
+  </div>
+
+</div>
+
+
+<div class="profile-content">
+
+  <div class="profile-card">
+
+    <div class="profile-card-title">
+      Personal information
+    </div>
+
+    <div class="profile-row">
+
+      <div class="profile-row-icon">
+        👤
+      </div>
+
+      <div class="profile-row-content">
+
+        <div class="profile-row-title">
+          Jina
+        </div>
+
+        <div id="profileNameValue" class="profile-row-sub">
+          Goden
+        </div>
+
+      </div>
+
+      <button
+        id="editProfileName"
+        class="profile-row-action">
+
+        Badili
+
+      </button>
+
+    </div>
+
+
+    <div class="profile-row">
+
+      <div class="profile-row-icon">
+        ❤️
+      </div>
+
+      <div class="profile-row-content">
+
+        <div class="profile-row-title">
+          Relationship
+        </div>
+
+        <div id="profileRelationValue" class="profile-row-sub">
+          My Husband
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="profile-row">
+
+      <div class="profile-row-icon">
+        ✉️
+      </div>
+
+      <div class="profile-row-content">
+
+        <div class="profile-row-title">
+          Email
+        </div>
+
+        <div id="profileEmailValue" class="profile-row-sub">
+          -
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="profile-card">
+
+    <div class="profile-card-title">
+      Account status
+    </div>
+
+    <div class="profile-row">
+
+      <div class="profile-row-icon">
+        🟢
+      </div>
+
+      <div class="profile-row-content">
+
+        <div class="profile-row-title">
+          Status
+        </div>
+
+        <div id="profileOnlineValue" class="profile-row-sub">
+
+          <span class="profile-status">
+
+            <span
+              id="profileStatusDot"
+              class="profile-status-dot online">
+            </span>
+
+            Online
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="profile-row">
+
+      <div class="profile-row-icon">
+        🔐
+      </div>
+
+      <div class="profile-row-content">
+
+        <div class="profile-row-title">
+          Account
+        </div>
+
+        <div class="profile-row-sub">
+          Private YG CHAT
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="profile-card">
+
+    <div class="profile-card-title">
+      Preferences
+    </div>
+
+    <div class="profile-row">
+
+      <div class="profile-row-icon">
+        🔔
+      </div>
+
+      <div class="profile-row-content">
+
+        <div class="profile-row-title">
+          Notifications
+        </div>
+
+        <div class="profile-row-sub">
+          Ruhusu notifications
+        </div>
+
+      </div>
+
+      <label class="switch">
+
+        <input
+          id="notificationsToggle"
+          type="checkbox">
+
+        <span class="slider"></span>
+
+      </label>
+
+    </div>
+
+  </div>
+
+
+  <div class="profile-footer">
+
+    YG CHAT • Private chat ya
+    <b>Goden & Yasinta</b>
+
+  </div>
+
+</div>
+
+  </div></div><!-- PINNED PANEL --><div id="pinnedOverlay" class="overlay">  <div class="modal pinned-modal"><div class="modal-header">
+
+  <div>
+
+    <div class="modal-title">
+      📌 Pinned messages
+    </div>
+
+    <div
+      style="
+      font-size:11px;
+      color:var(--muted);
+      margin-top:3px">
+
+      Ujumbe uliopiniwa
+
+    </div>
+
+  </div>
+
+  <button id="closePinned" class="close">
+    ×
+  </button>
+
+</div>
+
+<div id="pinnedList"></div>
+
+  </div></div><!-- PIN CONFIRM --><div id="pinConfirmOverlay" class="overlay">  <div class="modal"><div class="modal-header">
+
+  <div class="modal-title">
+    📌 Pin message
+  </div>
+
+  <button id="closePinConfirm" class="close">
+    ×
+  </button>
+
+</div>
+
+<div class="modal-body">
+
+  <div style="font-size:14px;line-height:1.5">
+
+    Unataka kupin ujumbe huu?
+
+    <br><br>
+
+    Ujumbe uliopiniwa utaonekana kwa
+    <b>Goden na Yasinta</b>.
+
+    <br><br>
+
+    Maximum ni messages
+    <b>3</b>.
+
+  </div>
+
+</div>
+
+<div class="modal-actions">
+
+  <button id="cancelPin" class="btn btn-cancel">
+    Cancel
+  </button>
+
+  <button id="confirmPin" class="btn btn-green">
+    📌 Pin
+  </button>
+
+</div>
+
+  </div></div><!-- EDIT --><div id="editOverlay" class="overlay">  <div class="modal"><div class="modal-header">
+
+  <div class="modal-title">
+    Edit message
+  </div>
+
+  <button id="closeEdit" class="close">
+    ×
+  </button>
+
+</div>
+
+<div class="modal-body">
+
+  <textarea
+    id="editInput"
+    class="input"
+    rows="4"></textarea>
+
+</div>
+
+<div class="modal-actions">
+
+  <button id="cancelEdit" class="btn btn-cancel">
+    Cancel
+  </button>
+
+  <button id="saveEdit" class="btn btn-green">
+    Save
+  </button>
+
+</div>
+
+  </div></div><!-- DELETE --><div id="deleteOverlay" class="overlay">  <div class="modal"><div class="modal-header">
+
+  <div class="modal-title">
+    Delete message
+  </div>
+
+  <button id="closeDelete" class="close">
+    ×
+  </button>
+
+</div>
+
+<div class="modal-body">
+
+  <div id="deleteText" style="font-size:14px">
+    Unataka kufuta ujumbe?
+  </div>
+
+</div>
+
+<div class="modal-actions">
+
+  <button id="cancelDelete" class="btn btn-cancel">
+    Cancel
+  </button>
+
+  <button id="deleteForMe" class="btn btn-red">
+    Delete
+  </button>
+
+</div>
+
+  </div></div><!-- IMAGE VIEWER --><div id="imageViewer" class="overlay">  <button id="closeViewer" class="viewer-close">
+    ×
+  </button><img
+id="viewerImage"
+class="viewer-img"
+src=""
+alt="image">
+
+</div><input
+id="fileInput"
+type="file"
+accept="image/*">
+
+<div id="toast"></div><div id="loader">  <div class="loader-box"><div class="spinner"></div>
+
+<div id="loaderText">
+  Tafadhali subiri...
+</div>
+
+  </div></div><script type="module">
+
+/* =========================================================
+   FIREBASE
+========================================================= */
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  getDoc,
+  updateDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig = {
+
+  apiKey:
+    "AIzaSyDZJNMmLUceL3A2uFk37RL70RdhWidd6MM",
+
+  authDomain:
+    "yg-chat-43c43.firebaseapp.com",
+
+  projectId:
+    "yg-chat-43c43",
+
+  messagingSenderId:
+    "192349766014",
+
+  appId:
+    "1:192349766014:web:3b7aff4274b13b7042332f",
+
+  storageBucket:
+    "yg-chat-43c43.firebasestorage.app"
+
+};
+
+const app =
+  initializeApp(firebaseConfig);
+
+const auth =
+  getAuth(app);
+
+const db =
+  getFirestore(app);
+
+
+/* =========================================================
+   CLOUDINARY
+========================================================= */
+
+const CLOUDINARY_CLOUD =
+  "suvvdbbs";
+
+const CLOUDINARY_PRESET =
+  "yg_chats_images";
+
+/*
+  Voice upload preset
+  MUST be exactly:
+
+  yg_chat_voice
+*/
+
+const CLOUDINARY_VOICE_PRESET = "yg_chat_voice";
+
+
+/* =========================================================
+   USERS
+========================================================= */
+
+const GODEN_EMAIL =
+  "godenvegula@gmail.com";
+
+const YASINTA_EMAIL =
+  "yasintabalenga@gmail.com";
+
+const ALLOWED_EMAILS = [
+  GODEN_EMAIL,
+  YASINTA_EMAIL
+];
+
+const CHAT_ID =
+  "godenvegula@gmail.com_yasintabalenga@gmail.com";
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let currentUser = null;
+let myProfile = null;
+let partnerUser = null;
+let messagesCache = [];
+let selectedMessage = null;
+let pendingPinMessage = null;
+let editingMessage = null;
+let deletingMessage = null;
+let typingTimer = null;
+
+let unsubscribeMessages = null;
+let unsubscribePartner = null;
+let unsubscribeCurrentProfile = null;
+let unsubscribeTyping = null;
+
+let presenceInitialized = false;
+
+
+/* =========================================================
+   VOICE STATE
+========================================================= */
+
+let mediaRecorder = null;
+let audioChunks = [];
+let recordingStream = null;
+let recordingStartTime = 0;
+let recordingTimer = null;
+let isRecording = false;
+let recordingCancelled = false;
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+const $ =
+  id => document.getElementById(id);
+
+
+function showToast(message){
+
+  const toast =
+    $("toast");
+
+  toast.textContent =
+    message;
+
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer =
+    setTimeout(
+      () => {
+
+        toast.classList.remove("show");
+
+      },
+      2500
+    );
+
+}
+
+
+function showLoader(
+  text="Tafadhali subiri..."
+){
+
+  $("loaderText").textContent =
+    text;
+
+  $("loader").style.display =
+    "flex";
+
+}
+
+
+function hideLoader(){
+
+  $("loader").style.display =
+    "none";
+
+}
+
+
+function isAllowed(email){
+
+  return ALLOWED_EMAILS.includes(
+    String(email || "").toLowerCase()
+  );
+
+}
+
+
+function isGoden(){
+
+  return (
+    String(currentUser?.email || "")
+      .toLowerCase()
+    === GODEN_EMAIL
+  );
+
+}
+
+
+function getMyRelationship(){
+
+  return isGoden()
+    ? "My Husband"
+    : "My Wife";
+
+}
+
+
+function getPartnerRelationship(){
+
+  return isGoden()
+    ? "My Wife"
+    : "My Husband";
+
+}
+
+
+function getDefaultPartnerName(){
+
+  return isGoden()
+    ? "Yasinta"
+    : "Goden";
+
+}
+
+
+function getDefaultMyName(){
+
+  return isGoden()
+    ? "Goden"
+    : "Yasinta";
+
+}
+
+
+function getMyEmoji(){
+
+  return isGoden()
+    ? "👨"
+    : "👩";
+
+}
+
+
+function getPartnerEmoji(){
+
+  return isGoden()
+    ? "👩"
+    : "👨";
+
+}
+
+
+function formatTime(timestamp){
+
+  if(!timestamp)
+    return "";
+
+  let date;
+
+  if(
+    typeof timestamp.toDate ===
+    "function"
+  ){
+
+    date =
+      timestamp.toDate();
+
+  }else{
+
+    date =
+      new Date(timestamp);
+
+  }
+
+  if(isNaN(date.getTime()))
+    return "";
+
+  return date.toLocaleTimeString(
+    "sw-TZ",
+    {
+      hour:"2-digit",
+      minute:"2-digit"
+    }
+  );
+
+}
+
+
+function formatDate(timestamp){
+
+  if(!timestamp)
+    return "";
+
+  let date;
+
+  if(
+    typeof timestamp.toDate ===
+    "function"
+  ){
+
+    date =
+      timestamp.toDate();
+
+  }else{
+
+    date =
+      new Date(timestamp);
+
+  }
+
+  if(isNaN(date.getTime()))
+    return "";
+
+  return date.toLocaleDateString(
+    "sw-TZ",
+    {
+      day:"numeric",
+      month:"short",
+      year:"numeric"
+    }
+  );
+
+}
+
+
+function escapeHtml(text){
+
+  return String(text || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+function messagePreview(message){
+
+  if(message.deletedForEveryone)
+    return "🚫 Ujumbe umefutwa";
+
+  if(message.text)
+    return message.text;
+
+  if(message.imageUrl)
+    return "📷 Picha";
+
+  if(message.voiceUrl)
+    return "🎤 Voice message";
+
+  return "Ujumbe";
+
+}
+
+
+function getProfileAvatar(user){
+
+  if(user?.photoURL)
+    return user.photoURL;
+
+  if(user?.photoUrl)
+    return user.photoUrl;
+
+  if(user?.avatar)
+    return user.avatar;
+
+  return "";
+
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+$("loginBtn").addEventListener(
+  "click",
+  async () => {
+
+    const email =
+      $("loginEmail")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const password =
+      $("loginPassword")
+        .value;
+
+    $("loginError")
+      .textContent = "";
+
+    if(!email || !password){
+
+      $("loginError")
+        .textContent =
+        "Weka email na password.";
+
+      return;
+
+    }
+
+    if(!isAllowed(email)){
+
+      $("loginError")
+        .textContent =
+        "Account hii hairuhusiwi kwenye YG CHAT.";
+
+      return;
+
+    }
+
+    try{
+
+      showLoader("Inaingia...");
+
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      $("loginError")
+        .textContent =
+        "Email au password sio sahihi.";
+
+    }finally{
+
+      hideLoader();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   AUTH
+========================================================= */
+
+onAuthStateChanged(
+  auth,
+  async user => {
+
+    if(!user){
+
+      currentUser = null;
+      partnerUser = null;
+
+      $("loginPage").style.display =
+        "flex";
+
+      $("app").style.display =
+        "none";
+
+      return;
+
+    }
+
+    if(!isAllowed(user.email)){
+
+      await signOut(auth);
+      return;
+
+    }
+
+    currentUser = user;
+
+    $("loginPage").style.display =
+      "none";
+
+    $("app").style.display =
+      "flex";
+
+    await initializeMyProfile();
+    await loadPartner();
+
+    setupRealtimeMessages();
+    setupPartnerRealtime();
+    setupPartnerTyping();
+    setupPresence();
+
+  }
+);
+
+
+/* =========================================================
+   MY PROFILE
+========================================================= */
+
+async function initializeMyProfile(){
+
+  const ref =
+    doc(
+      db,
+      "users",
+      currentUser.uid
+    );
+
+  const snap =
+    await getDoc(ref);
+
+  const correctRelationship =
+    getMyRelationship();
+
+  const defaultName =
+    getDefaultMyName();
+
+  if(!snap.exists()){
+
+    await setDoc(
+      ref,
+      {
+        uid:
+          currentUser.uid,
+
+        email:
+          currentUser.email,
+
+        name:
+          defaultName,
+
+        relationship:
+          correctRelationship,
+
+        photoURL:
+          "",
+
+        online:
+          true,
+
+        lastSeen:
+          serverTimestamp(),
+
+        notificationsEnabled:
+          true,
+
+        createdAt:
+          serverTimestamp()
+      },
+      {merge:true}
+    );
+
+  }else{
+
+    await updateDoc(
+      ref,
+      {
+        relationship:
+          correctRelationship,
+
+        online:
+          true,
+
+        lastSeen:
+          serverTimestamp()
+      }
+    );
+
+  }
+
+  if(unsubscribeCurrentProfile)
+    unsubscribeCurrentProfile();
+
+  unsubscribeCurrentProfile =
+    onSnapshot(
+      ref,
+      snap => {
+
+        if(!snap.exists())
+          return;
+
+        myProfile = {
+          uid:
+            snap.id,
+
+          ...snap.data(),
+
+          relationship:
+            getMyRelationship()
+        };
+
+        renderMyProfile(
+          myProfile
+        );
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   LOAD PARTNER
+========================================================= */
+
+async function loadPartner(){
+
+  const partnerEmail =
+    isGoden()
+      ? YASINTA_EMAIL
+      : GODEN_EMAIL;
+
+  const usersQuery =
+    query(
+      collection(
+        db,
+        "users"
+      )
+    );
+
+  const allUsers =
+    await new Promise(
+      resolve => {
+
+        const unsub =
+          onSnapshot(
+            usersQuery,
+            snapshot => {
+
+              unsub();
+
+              const arr = [];
+
+              snapshot.forEach(
+                d => {
+
+                  const data =
+                    d.data();
+
+                  if(
+                    data.email?.toLowerCase()
+                    === partnerEmail
+                  ){
+
+                    arr.push({
+                      id:d.id,
+                      ...data
+                    });
+
+                  }
+
+                }
+              );
+
+              resolve(arr);
+
+            },
+            () => resolve([])
+          );
+
+      }
+    );
+
+  partnerUser =
+    allUsers[0] || {
+
+      email:
+        partnerEmail,
+
+      name:
+        getDefaultPartnerName(),
+
+      relationship:
+        getPartnerRelationship(),
+
+      photoURL:
+        "",
+
+      online:
+        false
+
+    };
+
+  partnerUser.relationship =
+    getPartnerRelationship();
+
+  renderPartner();
+
+}
+
+
+/* =========================================================
+   PARTNER REALTIME
+========================================================= */
+
+function setupPartnerRealtime(){
+
+  if(!partnerUser?.uid)
+    return;
+
+  if(unsubscribePartner)
+    unsubscribePartner();
+
+  unsubscribePartner =
+    onSnapshot(
+      doc(
+        db,
+        "users",
+        partnerUser.uid
+      ),
+      snap => {
+
+        if(!snap.exists())
+          return;
+
+        partnerUser = {
+          ...partnerUser,
+          ...snap.data(),
+          relationship:
+            getPartnerRelationship()
+        };
+
+        renderPartner();
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   PARTNER RENDER
+========================================================= */
+
+function renderPartner(){
+
+  const name =
+    partnerUser?.name ||
+    getDefaultPartnerName();
+
+  $("headerName").textContent =
+    name;
+
+  const photo =
+    getProfileAvatar(
+      partnerUser
+    );
+
+  const box =
+    $("headerAvatarBox");
+
+  if(photo){
+
+    box.innerHTML = `
+      <img
+        class="avatar"
+        src="${escapeHtml(photo)}"
+        alt="avatar">
+    `;
+
+  }else{
+
+    box.innerHTML = `
+      <div class="avatar avatar-placeholder">
+        ${getPartnerEmoji()}
+      </div>
+    `;
+
+  }
+
+  updatePartnerStatus();
+
+}
+
+
+/* =========================================================
+   PARTNER STATUS
+========================================================= */
+
+function updatePartnerStatus(){
+
+  if(!partnerUser){
+
+    $("headerStatus")
+      .textContent =
+      "offline";
+
+    return;
+
+  }
+
+  if(partnerUser.online){
+
+    $("headerStatus")
+      .textContent =
+      "online";
+
+  }else if(partnerUser.lastSeen){
+
+    $("headerStatus")
+      .textContent =
+      "last seen " +
+      formatDate(
+        partnerUser.lastSeen
+      ) +
+      " " +
+      formatTime(
+        partnerUser.lastSeen
+      );
+
+  }else{
+
+    $("headerStatus")
+      .textContent =
+      "offline";
+
+  }
+
+}
+
+
+/* =========================================================
+   MY PROFILE RENDER
+========================================================= */
+
+function renderMyProfile(data){
+
+  const name =
+    data.name ||
+    getDefaultMyName();
+
+  const relationship =
+    getMyRelationship();
+
+  $("profileDisplayName")
+    .textContent =
+    name;
+
+  $("profileNameValue")
+    .textContent =
+    name;
+
+  $("profileRelationship")
+    .textContent =
+    "❤️ " +
+    relationship;
+
+  $("profileRelationValue")
+    .textContent =
+    relationship;
+
+  $("profileEmail")
+    .textContent =
+    currentUser.email;
+
+  $("profileEmailValue")
+    .textContent =
+    currentUser.email;
+
+  const online =
+    !!data.online;
+
+  $("profileOnlineValue")
+    .innerHTML = `
+      <span class="profile-status">
+
+        <span
+          class="profile-status-dot ${
+            online ? "online" : ""
+          }">
+        </span>
+
+        ${online ? "Online" : "Offline"}
+
+      </span>
+    `;
+
+  $("profileOnlineDot")
+    .style.display =
+    online
+      ? "block"
+      : "none";
+
+  $("notificationsToggle")
+    .checked =
+    data.notificationsEnabled !== false;
+
+  const avatar =
+    $("profileAvatar");
+
+  const placeholder =
+    $("profileAvatarPlaceholder");
+
+  if(data.photoURL){
+
+    avatar.src =
+      data.photoURL;
+
+    avatar.style.display =
+      "block";
+
+    placeholder.style.display =
+      "none";
+
+  }else{
+
+    avatar.removeAttribute("src");
+
+    avatar.style.display =
+      "none";
+
+    placeholder.style.display =
+      "flex";
+
+    placeholder.textContent =
+      getMyEmoji();
+
+  }
+
+}
+
+
+/* =========================================================
+   PRESENCE
+========================================================= */
+
+function setupPresence(){
+
+  if(presenceInitialized)
+    return;
+
+  presenceInitialized = true;
+
+  window.addEventListener(
+    "beforeunload",
+    () => {
+
+      if(!currentUser)
+        return;
+
+      updateDoc(
+        doc(
+          db,
+          "users",
+          currentUser.uid
+        ),
+        {
+          online:false,
+          lastSeen:
+            serverTimestamp()
+        }
+      ).catch(()=>{});
+
+    }
+  );
+
+  document.addEventListener(
+    "visibilitychange",
+    async () => {
+
+      if(!currentUser)
+        return;
+
+      try{
+
+        await updateDoc(
+          doc(
+            db,
+            "users",
+            currentUser.uid
+          ),
+          {
+            online:
+              document.visibilityState
+              === "visible",
+
+            lastSeen:
+              serverTimestamp()
+          }
+        );
+
+      }catch(e){}
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   REALTIME MESSAGES
+========================================================= */
+
+function setupRealtimeMessages(){
+
+  if(unsubscribeMessages)
+    unsubscribeMessages();
+
+  const messagesRef =
+    collection(
+      db,
+      "chats",
+      CHAT_ID,
+      "messages"
+    );
+
+  const q =
+    query(
+      messagesRef,
+      orderBy(
+        "createdAt",
+        "asc"
+      )
+    );
+
+  unsubscribeMessages =
+    onSnapshot(
+      q,
+      snapshot => {
+
+        messagesCache = [];
+
+        snapshot.forEach(
+          d => {
+
+            messagesCache.push({
+              id:d.id,
+              ...d.data()
+            });
+
+          }
+        );
+
+        renderMessages();
+        updatePinnedBar();
+        renderPinnedPanel();
+
+        markMessagesAsSeen();
+
+      },
+      error => {
+
+        console.error(
+          "Messages listener:",
+          error
+        );
+
+        showToast(
+          "Imeshindikana kusoma messages."
+        );
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   DELETE FOR ME
+========================================================= */
+
+let deletedForMe =
+  JSON.parse(
+    localStorage.getItem(
+      "yg_deleted_for_me"
+    ) || "[]"
+  );
+
+
+function getVisibleMessages(){
+
+  return messagesCache.filter(
+    message =>
+      !deletedForMe.includes(
+        message.id
+      )
+  );
+
+}
+
+
+/* =========================================================
+   RENDER MESSAGES
+========================================================= */
+
+function renderMessages(){
+
+  const chat =
+    $("chat");
+
+  chat.innerHTML =
+    "";
+
+  const visibleMessages =
+    getVisibleMessages();
+
+  if(!visibleMessages.length){
+
+    chat.innerHTML = `
+      <div class="empty-chat">
+        Anza mazungumzo ❤️
+      </div>
+    `;
+
+    return;
+
+  }
+
+  let previousDate = "";
+
+  visibleMessages.forEach(
+    message => {
+
+      const date =
+        formatDate(
+          message.createdAt
+        );
+
+      if(
+        date &&
+        date !== previousDate
+      ){
+
+        const separator =
+          document.createElement("div");
+
+        separator.className =
+          "date-separator";
+
+        separator.innerHTML =
+          `<span>${escapeHtml(date)}</span>`;
+
+        chat.appendChild(
+          separator
+        );
+
+        previousDate =
+          date;
+
+      }
+
+      chat.appendChild(
+        createMessageElement(
+          message
+        )
+      );
+
+    }
+  );
+
+  scrollToBottom(false);
+
+}
+
+
+/* =========================================================
+   MESSAGE ELEMENT
+========================================================= */
+
+function createMessageElement(message){
+
+  const mine =
+    message.senderId
+    === currentUser.uid;
+
+  const row =
+    document.createElement("div");
+
+  row.className =
+    "message-row " +
+    (mine ? "me" : "them");
+
+  row.dataset.messageId =
+    message.id;
+
+  const bubble =
+    document.createElement("div");
+
+  bubble.className =
+    "bubble";
+
+  let pressTimer;
+
+  bubble.addEventListener(
+    "pointerdown",
+    () => {
+
+      pressTimer =
+        setTimeout(
+          () => {
+
+            openMessageMenu(
+              message,
+              bubble
+            );
+
+          },
+          550
+        );
+
+    }
+  );
+
+  bubble.addEventListener(
+    "pointerup",
+    () => {
+      clearTimeout(pressTimer);
+    }
+  );
+
+  bubble.addEventListener(
+    "pointerleave",
+    () => {
+      clearTimeout(pressTimer);
+    }
+  );
+
+  bubble.addEventListener(
+    "contextmenu",
+    e => {
+
+      e.preventDefault();
+
+      openMessageMenu(
+        message,
+        bubble
+      );
+
+    }
+  );
+
+
+  /* REPLY */
+
+  if(message.replyTo){
+
+    const reply =
+      document.createElement("div");
+
+    reply.className =
+      "reply-box";
+
+    const replyName =
+      message.replyTo.senderId
+      === currentUser.uid
+        ? "Wewe"
+        : (
+          partnerUser?.name ||
+          getDefaultPartnerName()
+        );
+
+    reply.innerHTML = `
+      <div class="reply-name">
+        ${escapeHtml(replyName)}
+      </div>
+
+      <div class="reply-text">
+        ${escapeHtml(
+          messagePreview(
+            message.replyTo
+          )
+        )}
+      </div>
+    `;
+
+    reply.addEventListener(
+      "click",
+      () => {
+
+        if(message.replyTo.id){
+
+          scrollToMessage(
+            message.replyTo.id
+          );
+
+        }
+
+      }
+    );
+
+    bubble.appendChild(
+      reply
+    );
+
+  }
+
+
+  /* DELETED */
+
+  if(message.deletedForEveryone){
+
+    const deleted =
+      document.createElement("div");
+
+    deleted.className =
+      "message-text";
+
+    deleted.style.fontStyle =
+      "italic";
+
+    deleted.style.color =
+      "var(--muted)";
+
+    deleted.textContent =
+      "🚫 Ujumbe huu umefutwa";
+
+    bubble.appendChild(
+      deleted
+    );
+
+  }else{
+
+    /* IMAGE */
+
+    if(message.imageUrl){
+
+      const image =
+        document.createElement("img");
+
+      image.className =
+        "msg-image";
+
+      image.src =
+        message.imageUrl;
+
+      image.loading =
+        "lazy";
+
+      image.addEventListener(
+        "click",
+        e => {
+
+          e.stopPropagation();
+
+          openImage(
+            message.imageUrl
+          );
+
+        }
+      );
+
+      bubble.appendChild(
+        image
+      );
+
+    }
+
+
+    /* VOICE */
+
+    if(message.voiceUrl){
+
+      const voice =
+        createVoicePlayer(
+          message
+        );
+
+      bubble.appendChild(
+        voice
+      );
+
+    }
+
+
+    /* TEXT */
+
+    if(message.text){
+
+      const text =
+        document.createElement("div");
+
+      text.className =
+        "message-text";
+
+      text.textContent =
+        message.text;
+
+      bubble.appendChild(
+        text
+      );
+
+    }
+
+  }
+
+
+  /* INDICATORS */
+
+  const indicators =
+    document.createElement("div");
+
+  indicators.className =
+    "msg-indicators";
+
+  if(
+    message.starredBy?.[
+      currentUser.uid
+    ]
+  ){
+
+    const star =
+      document.createElement("span");
+
+    star.className =
+      "star-indicator";
+
+    star.textContent =
+      "⭐";
+
+    indicators.appendChild(
+      star
+    );
+
+  }
+
+  if(message.pinned){
+
+    const pin =
+      document.createElement("span");
+
+    pin.className =
+      "pin-indicator";
+
+    pin.textContent =
+      "📌";
+
+    indicators.appendChild(
+      pin
+    );
+
+  }
+
+  if(indicators.children.length){
+
+    bubble.appendChild(
+      indicators
+    );
+
+  }
+
+
+  /* REACTIONS */
+
+  const reactions =
+    message.reactions || {};
+
+  const reactionEntries =
+    Object.entries(
+      reactions
+    );
+
+  if(reactionEntries.length){
+
+    const reactionsBox =
+      document.createElement("div");
+
+    reactionsBox.className =
+      "reactions";
+
+    reactionEntries.forEach(
+      ([emoji,users]) => {
+
+        const count =
+          typeof users === "object"
+            ? Object.keys(users || {}).length
+            : 1;
+
+        const reaction =
+          document.createElement("span");
+
+        reaction.className =
+          "reaction";
+
+        reaction.textContent =
+          emoji + " " + count;
+
+        reactionsBox.appendChild(
+          reaction
+        );
+
+      }
+    );
+
+    bubble.appendChild(
+      reactionsBox
+    );
+
+  }
+
+
+  /* META */
+
+  const meta =
+    document.createElement("div");
+
+  meta.className =
+    "message-meta";
+
+  if(message.edited){
+
+    const edited =
+      document.createElement("span");
+
+    edited.className =
+      "edited";
+
+    edited.textContent =
+      "edited";
+
+    meta.appendChild(
+      edited
+    );
+
+  }
+
+  const time =
+    document.createElement("span");
+
+  time.textContent =
+    formatTime(
+      message.createdAt
+    );
+
+  meta.appendChild(
+    time
+  );
+
+  if(mine){
+
+    const ticks =
+      document.createElement("span");
+
+    ticks.className =
+      "ticks";
+
+    ticks.textContent =
+      message.seen
+        ? "✓✓"
+        : "✓";
+
+    meta.appendChild(
+      ticks
+    );
+
+  }
+
+  bubble.appendChild(
+    meta
+  );
+
+  row.appendChild(
+    bubble
+  );
+
+  return row;
+
+}
+
+
+/* =========================================================
+   VOICE PLAYER
+========================================================= */
+
+function createVoicePlayer(message){
+
+  const box =
+    document.createElement("div");
+
+  box.className =
+    "voice-box";
+
+  const playBtn =
+    document.createElement("button");
+
+  playBtn.className =
+    "voice-play-btn";
+
+  playBtn.type =
+    "button";
+
+  playBtn.textContent =
+    "▶";
+
+  const content =
+    document.createElement("div");
+
+  content.className =
+    "voice-content";
+
+  const audio =
+    document.createElement("audio");
+
+  audio.className =
+    "voice-audio";
+
+  audio.src =
+    message.voiceUrl;
+
+  audio.preload =
+    "metadata";
+
+  const progress =
+    document.createElement("input");
+
+  progress.type =
+    "range";
+
+  progress.min =
+    "0";
+
+  progress.max =
+    "100";
+
+  progress.value =
+    "0";
+
+  progress.step =
+    "0.1";
+
+  progress.className =
+    "voice-progress";
+
+  const time =
+    document.createElement("div");
+
+  time.className =
+    "voice-time";
+
+  const currentTime =
+    document.createElement("span");
+
+  currentTime.textContent =
+    "0:00";
+
+  const duration =
+    document.createElement("span");
+
+  duration.textContent =
+    formatDuration(
+      message.voiceDuration || 0
+    );
+
+  time.appendChild(
+    currentTime
+  );
+
+  time.appendChild(
+    duration
+  );
+
+  content.appendChild(
+    progress
+  );
+
+  content.appendChild(
+    time
+  );
+
+  playBtn.addEventListener(
+    "click",
+    e => {
+
+      e.stopPropagation();
+
+      if(audio.paused){
+
+        audio.play()
+          .then(() => {
+
+            playBtn.textContent =
+              "⏸";
+
+          })
+          .catch(error => {
+
+            console.error(error);
+
+            showToast(
+              "Voice haikuweza kuchezwa."
+            );
+
+          });
+
+      }else{
+
+        audio.pause();
+
+        playBtn.textContent =
+          "▶";
+
+      }
+
+    }
+  );
+
+  audio.addEventListener(
+    "loadedmetadata",
+    () => {
+
+      if(
+        isFinite(
+          audio.duration
+        )
+      ){
+
+        progress.max =
+          audio.duration;
+
+        duration.textContent =
+          formatDuration(
+            audio.duration
+          );
+
+      }
+
+    }
+  );
+
+  audio.addEventListener(
+    "timeupdate",
+    () => {
+
+      progress.value =
+        audio.currentTime;
+
+      currentTime.textContent =
+        formatDuration(
+          audio.currentTime
+        );
+
+    }
+  );
+
+  progress.addEventListener(
+    "input",
+    e => {
+
+      e.stopPropagation();
+
+      audio.currentTime =
+        Number(
+          progress.value
+        );
+
+    }
+  );
+
+  audio.addEventListener(
+    "play",
+    () => {
+
+      playBtn.textContent =
+        "⏸";
+
+    }
+  );
+
+  audio.addEventListener(
+    "pause",
+    () => {
+
+      playBtn.textContent =
+        "▶";
+
+    }
+  );
+
+  audio.addEventListener(
+    "ended",
+    () => {
+
+      playBtn.textContent =
+        "▶";
+
+      progress.value =
+        0;
+
+      currentTime.textContent =
+        "0:00";
+
+    }
+  );
+
+  box.appendChild(
+    playBtn
+  );
+
+  box.appendChild(
+    content
+  );
+
+  box.appendChild(
+    audio
+  );
+
+  return box;
+
+}
+
+
+function formatDuration(seconds){
+
+  seconds =
+    Math.max(
+      0,
+      Math.floor(
+        Number(seconds) || 0
+      )
+    );
+
+  const minutes =
+    Math.floor(
+      seconds / 60
+    );
+
+  const secs =
+    seconds % 60;
+
+  return (
+    minutes +
+    ":" +
+    String(secs).padStart(
+      2,
+      "0"
+    )
+  );
+
+}
+
+
+/* =========================================================
+   SEND MESSAGE
+========================================================= */
+
+async function sendMessage(data){
+
+  try{
+
+    const ref =
+      doc(
+        collection(
+          db,
+          "chats",
+          CHAT_ID,
+          "messages"
+        )
+      );
+
+    await setDoc(
+      ref,
+      {
+        senderId:
+          currentUser.uid,
+
+        senderEmail:
+          currentUser.email,
+
+        text:
+          data.text || "",
+
+        imageUrl:
+          data.imageUrl || null,
+
+        voiceUrl:
+          data.voiceUrl || null,
+
+        voiceDuration:
+          data.voiceDuration || 0,
+
+        seen:false,
+
+        edited:false,
+
+        deletedForEveryone:false,
+
+        reactions:{},
+
+        starredBy:{},
+
+        pinned:false,
+
+        pinnedBy:null,
+
+        pinnedAt:null,
+
+        replyTo:
+          data.replyTo || null,
+
+        createdAt:
+          serverTimestamp()
+
+      }
+    );
+
+    await updateDoc(
+      doc(
+        db,
+        "chats",
+        CHAT_ID
+      ),
+      {
+        [`typing_${currentUser.uid}`]:
+          false
+      }
+    ).catch(
+      () => {}
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    showToast(
+      "Imeshindikana kutuma ujumbe."
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   SEND TEXT
+========================================================= */
+
+async function sendCurrentMessage(){
+
+  const input =
+    $("messageInput");
+
+  const text =
+    input.value.trim();
+
+  if(!text)
+    return;
+
+  const replyId =
+    input.dataset.replyId;
+
+  let replyTo =
+    null;
+
+  if(replyId){
+
+    replyTo = {
+
+      id:
+        replyId,
+
+      senderId:
+        input.dataset.replySenderId,
+
+      senderEmail:
+        input.dataset.replySenderEmail,
+
+      text:
+        input.dataset.replyText,
+
+      imageUrl:
+        input.dataset.replyImageUrl
+        || null,
+
+      voiceUrl:
+        input.dataset.replyVoiceUrl
+        || null
+
+    };
+
+  }
+
+  input.value =
+    "";
+
+  input.style.height =
+    "auto";
+
+  input.placeholder =
+    "Andika ujumbe...";
+
+  delete input.dataset.replyId;
+  delete input.dataset.replySenderId;
+  delete input.dataset.replySenderEmail;
+  delete input.dataset.replyText;
+  delete input.dataset.replyImageUrl;
+  delete input.dataset.replyVoiceUrl;
+
+  await sendMessage({
+
+    text:text,
+
+    imageUrl:null,
+
+    voiceUrl:null,
+
+    voiceDuration:0,
+
+    replyTo:replyTo
+
+  });
+
+}
+
+
+$("sendBtn").addEventListener(
+  "click",
+  sendCurrentMessage
+);
+
+
+/* ENTER */
+
+$("messageInput").addEventListener(
+  "keydown",
+  e => {
+
+    if(
+      e.key === "Enter" &&
+      !e.shiftKey
+    ){
+
+      e.preventDefault();
+
+      sendCurrentMessage();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   TYPING
+========================================================= */
+
+$("messageInput").addEventListener(
+  "input",
+  async () => {
+
+    const input =
+      $("messageInput");
+
+    input.style.height =
+      "auto";
+
+    input.style.height =
+      Math.min(
+        input.scrollHeight,
+        100
+      ) + "px";
+
+    if(!currentUser)
+      return;
+
+    clearTimeout(
+      typingTimer
+    );
+
+    await updateDoc(
+      doc(
+        db,
+        "chats",
+        CHAT_ID
+      ),
+      {
+        [`typing_${currentUser.uid}`]:
+          true
+      }
+    ).catch(
+      () => {}
+    );
+
+    typingTimer =
+      setTimeout(
+        async () => {
+
+          await updateDoc(
+            doc(
+              db,
+              "chats",
+              CHAT_ID
+            ),
+            {
+              [`typing_${currentUser.uid}`]:
+                false
+            }
+          ).catch(
+            () => {}
+          );
+
+        },
+        1500
+      );
+
+  }
+);
+
+
+/* =========================================================
+   ATTACH IMAGE
+========================================================= */
+
+$("attachBtn").addEventListener(
+  "click",
+  () => {
+
+    $("fileInput").dataset.mode =
+      "chat";
+
+    $("fileInput").click();
+
+  }
+);
+
+
+/* =========================================================
+   IMAGE FILE UPLOAD
+========================================================= */
+
+$("fileInput").addEventListener(
+  "change",
+  async e => {
+
+    const file =
+      e.target.files[0];
+
+    if(!file)
+      return;
+
+    const mode =
+      $("fileInput").dataset.mode;
+
+    $("fileInput").dataset.mode =
+      "";
+
+    if(!file.type.startsWith("image/")){
+
+      showToast(
+        "Chagua picha."
+      );
+
+      return;
+
+    }
+
+    try{
+
+      showLoader(
+        mode === "profile"
+          ? "Inapakia profile picture..."
+          : "Inapakia picha..."
+      );
+
+      const form =
+        new FormData();
+
+      form.append(
+        "file",
+        file
+      );
+
+      form.append(
+        "upload_preset",
+        CLOUDINARY_PRESET
+      );
+
+      const response =
+        await fetch(
+          `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`,
+          {
+            method:"POST",
+            body:form
+          }
+        );
+
+      const result =
+        await response.json();
+
+      if(!result.secure_url){
+
+        console.error(result);
+
+        throw new Error(
+          result.error?.message ||
+          "Upload failed"
+        );
+
+      }
+
+      if(mode === "profile"){
+
+        await updateDoc(
+          doc(
+            db,
+            "users",
+            currentUser.uid
+          ),
+          {
+            photoURL:
+              result.secure_url
+          }
+        );
+
+        showToast(
+          "Profile picture imebadilishwa 📷"
+        );
+
+      }else{
+
+        await sendMessage({
+
+          text:"",
+
+          imageUrl:
+            result.secure_url,
+
+          voiceUrl:null,
+
+          voiceDuration:0
+
+        });
+
+      }
+
+    }catch(error){
+
+      console.error(error);
+
+      showToast(
+        "Imeshindikana kupakia picha."
+      );
+
+    }finally{
+
+      hideLoader();
+
+      $("fileInput").value =
+        "";
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   VOICE NOTE
+========================================================= */
+
+function getSupportedMimeType(){
+
+  const types = [
+
+    "audio/webm;codecs=opus",
+
+    "audio/webm",
+
+    "audio/mp4",
+
+    "audio/ogg;codecs=opus"
+
+  ];
+
+  for(
+    const type of types
+  ){
+
+    if(
+      window.MediaRecorder &&
+      MediaRecorder.isTypeSupported &&
+      MediaRecorder.isTypeSupported(
+        type
+      )
+    ){
+
+      return type;
+
+    }
+
+  }
+
+  return "";
+
+}
+
+
+async function startVoiceRecording(){
+
+  if(isRecording)
+    return;
+
+  if(
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia
+  ){
+
+    showToast(
+      "Browser hii hai-support microphone."
+    );
+
+    return;
+
+  }
+
+  if(
+    !window.MediaRecorder
+  ){
+
+    showToast(
+      "Browser hii hai-support voice recording."
+    );
+
+    return;
+
+  }
+
+  try{
+
+    recordingStream =
+      await navigator.mediaDevices.getUserMedia(
+        {
+          audio:{
+            echoCancellation:true,
+            noiseSuppression:true,
+            autoGainControl:true
+          }
+        }
+      );
+
+    audioChunks = [];
+
+    recordingCancelled =
+      false;
+
+    const mimeType =
+      getSupportedMimeType();
+
+    mediaRecorder =
+      mimeType
+        ? new MediaRecorder(
+            recordingStream,
+            {
+              mimeType
+            }
+          )
+        : new MediaRecorder(
+            recordingStream
+          );
+
+    mediaRecorder.addEventListener(
+      "dataavailable",
+      event => {
+
+        if(
+          event.data &&
+          event.data.size > 0
+        ){
+
+          audioChunks.push(
+            event.data
+          );
+
+        }
+
+      }
+    );
+
+    mediaRecorder.addEventListener(
+      "stop",
+      async () => {
+
+        const duration =
+          Math.max(
+            1,
+            Math.round(
+              (
+                Date.now() -
+                recordingStartTime
+              ) / 1000
+            )
+          );
+
+        const chunks =
+          audioChunks.slice();
+
+        const type =
+          mediaRecorder.mimeType ||
+          mimeType ||
+          "audio/webm";
+
+        cleanupRecordingUI();
+
+        if(
+          recordingCancelled
+        ){
+
+          audioChunks = [];
+
+          return;
+
+        }
+
+        if(!chunks.length){
+
+          showToast(
+            "Voice haikurekodiwa."
+          );
+
+          return;
+
+        }
+
+        const blob =
+          new Blob(
+            chunks,
+            {
+              type
+            }
+          );
+
+        if(blob.size < 1000){
+
+          showToast(
+            "Voice ni fupi sana."
+          );
+
+          return;
+
+        }
+
+        await uploadVoice(
+          blob,
+          duration
+        );
+
+      }
+    );
+
+    mediaRecorder.addEventListener(
+      "error",
+      error => {
+
+        console.error(
+          "MediaRecorder error:",
+          error
+        );
+
+        showToast(
+          "Kuna tatizo kwenye voice recorder."
+        );
+
+        cleanupRecordingUI();
+
+      }
+    );
+
+    mediaRecorder.start(
+      250
+    );
+
+    isRecording =
+      true;
+
+    recordingStartTime =
+      Date.now();
+
+    $("micBtn")
+      .classList.add(
+        "recording"
+      );
+
+    $("micBtn")
+      .textContent =
+      "⏺";
+
+    $("recordingBar")
+      .classList.add(
+        "show"
+      );
+
+    updateRecordingTimer();
+
+    recordingTimer =
+      setInterval(
+        updateRecordingTimer,
+        500
+      );
+
+    showToast(
+      "Recording inaanza 🎙️"
+    );
+
+  }catch(error){
+
+    console.error(
+      "Microphone error:",
+      error
+    );
+
+    if(
+      error.name ===
+      "NotAllowedError"
+    ){
+
+      showToast(
+        "Ruhusu microphone kwenye browser."
+      );
+
+    }else if(
+      error.name ===
+      "NotFoundError"
+    ){
+
+      showToast(
+        "Microphone haijapatikana."
+      );
+
+    }else{
+
+      showToast(
+        "Imeshindikana kuanzisha recording."
+      );
+
+    }
+
+    cleanupRecordingUI();
+
+  }
+
+}
+
+
+function stopVoiceRecording(){
+
+  if(!mediaRecorder)
+    return;
+
+  if(
+    mediaRecorder.state !==
+    "inactive"
+  ){
+
+    mediaRecorder.stop();
+
+  }
+
+}
+
+
+function cancelVoiceRecording(){
+
+  recordingCancelled =
+    true;
+
+  if(
+    mediaRecorder &&
+    mediaRecorder.state !==
+    "inactive"
+  ){
+
+    mediaRecorder.stop();
+
+  }else{
+
+    cleanupRecordingUI();
+
+  }
+
+  showToast(
+    "Recording imefutwa."
+  );
+
+}
+
+
+function cleanupRecordingUI(){
+
+  isRecording =
+    false;
+
+  clearInterval(
+    recordingTimer
+  );
+
+  recordingTimer =
+    null;
+
+  if(recordingStream){
+
+    recordingStream
+      .getTracks()
+      .forEach(
+        track => track.stop()
+      );
+
+  }
+
+  recordingStream =
+    null;
+
+  mediaRecorder =
+    null;
+
+  $("micBtn")
+    .classList.remove(
+      "recording"
+    );
+
+  $("micBtn")
+    .textContent =
+    "🎙️";
+
+  $("recordingBar")
+    .classList.remove(
+      "show"
+    );
+
+  $("recordingTimer")
+    .textContent =
+    "0:00";
+
+}
+
+
+function updateRecordingTimer(){
+
+  if(!recordingStartTime)
+    return;
+
+  const seconds =
+    Math.floor(
+      (
+        Date.now() -
+        recordingStartTime
+      ) / 1000
+    );
+
+  $("recordingTimer")
+    .textContent =
+    formatDuration(
+      seconds
+    );
+
+}
+
+
+async function uploadVoice(
+  blob,
+  duration
+){
+
+  try{
+
+    showLoader(
+      "Inapakia voice note..."
+    );
+
+    const extension =
+      blob.type.includes("mp4")
+        ? "m4a"
+        : "webm";
+
+    const file =
+      new File(
+        [
+          blob
+        ],
+        `voice_${Date.now()}.${extension}`,
+        {
+          type:
+            blob.type
+        }
+      );
+
+    const form =
+      new FormData();
+
+    form.append(
+      "file",
+      file
+    );
+
+    form.append(
+      "upload_preset",
+      CLOUDINARY_VOICE_PRESET
+    );
+
+    const response =
+      await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/video/upload`,
+        {
+          method:"POST",
+          body:form
+        }
+      );
+
+    const result =
+      await response.json();
+
+    console.log(
+      "Cloudinary voice:",
+      result
+    );
+
+    if(!result.secure_url){
+
+      throw new Error(
+        result.error?.message ||
+        "Voice upload failed"
+      );
+
+    }
+
+    await sendMessage({
+
+      text:"",
+
+      imageUrl:null,
+
+      voiceUrl:
+        result.secure_url,
+
+      voiceDuration:
+        duration
+
+    });
+
+    showToast(
+      "Voice note imetumwa 🎤"
+    );
+
+  }catch(error){
+
+    console.error(
+      "Voice upload error:",
+      error
+    );
+
+    showToast(
+      "Imeshindikana kupakia voice. Hakikisha Cloudinary preset ya voice ipo."
+    );
+
+  }finally{
+
+    hideLoader();
+
+  }
+
+}
+
+
+/*
+  TAP MIC:
+
+  Kama hakuna recording:
+  -> start
+
+  Kama recording:
+  -> stop na kutuma
+*/
+
+$("micBtn").addEventListener(
+  "click",
+  () => {
+
+    if(isRecording){
+
+      stopVoiceRecording();
+
+    }else{
+
+      startVoiceRecording();
+
+    }
+
+  }
+);
+
+
+$("cancelRecording").addEventListener(
+  "click",
+  cancelVoiceRecording
+);
+
+
+/* =========================================================
+   MESSAGE MENU
+========================================================= */
+
+function openMessageMenu(
+  message,
+  element
+){
+
+  selectedMessage =
+    message;
+
+  const menu =
+    $("messageMenu");
+
+  menu.classList.add("show");
+
+  const rect =
+    element.getBoundingClientRect();
+
+  let top =
+    rect.bottom + 5;
+
+  let left =
+    rect.left;
+
+  if(
+    top + 350 >
+    window.innerHeight
+  ){
+
+    top =
+      rect.top - 350;
+
+  }
+
+  if(
+    left + 210 >
+    window.innerWidth
+  ){
+
+    left =
+      window.innerWidth - 220;
+
+  }
+
+  menu.style.top =
+    Math.max(
+      8,
+      top
+    ) + "px";
+
+  menu.style.left =
+    Math.max(
+      8,
+      left
+    ) + "px";
+
+  $("pinItem")
+    .textContent =
+    message.pinned
+      ? "📌 Unpin"
+      : "📌 Pin";
+
+  $("starItem")
+    .textContent =
+    message.starredBy?.[
+      currentUser.uid
+    ]
+      ? "⭐ Unstar"
+      : "⭐ Star";
+
+  $("editItem")
+    .style.display =
+    message.senderId ===
+      currentUser.uid &&
+    !message.deletedForEveryone
+      ? "flex"
+      : "none";
+
+  $("deleteEveryoneItem")
+    .style.display =
+    message.senderId ===
+      currentUser.uid &&
+    !message.deletedForEveryone
+      ? "flex"
+      : "none";
+
+}
+
+
+function closeMessageMenu(){
+
+  $("messageMenu")
+    .classList.remove("show");
+
+  selectedMessage =
+    null;
+
+}
+
+
+/* =========================================================
+   REPLY
+========================================================= */
+
+$("replyItem").addEventListener(
+  "click",
+  () => {
+
+    if(!selectedMessage)
+      return;
+
+    const message =
+      selectedMessage;
+
+    closeMessageMenu();
+
+    const input =
+      $("messageInput");
+
+    input.focus();
+
+    input.placeholder =
+      "↩️ Jibu: " +
+      messagePreview(message);
+
+    input.dataset.replyId =
+      message.id;
+
+    input.dataset.replySenderId =
+      message.senderId;
+
+    input.dataset.replySenderEmail =
+      message.senderEmail || "";
+
+    input.dataset.replyText =
+      message.text || "";
+
+    input.dataset.replyImageUrl =
+      message.imageUrl || "";
+
+    input.dataset.replyVoiceUrl =
+      message.voiceUrl || "";
+
+  }
+);
+
+
+/* =========================================================
+   COPY
+========================================================= */
+
+$("copyItem").addEventListener(
+  "click",
+  async () => {
+
+    if(!selectedMessage)
+      return;
+
+    const text =
+      selectedMessage.text ||
+      messagePreview(
+        selectedMessage
+      );
+
+    try{
+
+      await navigator.clipboard.writeText(
+        text
+      );
+
+      showToast(
+        "Ujumbe umecopy."
+      );
+
+    }catch(e){
+
+      showToast(
+        "Copy haikufanikiwa."
+      );
+
+    }
+
+    closeMessageMenu();
+
+  }
+);
+
+
+/* =========================================================
+   PIN
+========================================================= */
+
+$("pinItem").addEventListener(
+  "click",
+  () => {
+
+    if(!selectedMessage)
+      return;
+
+    const message =
+      selectedMessage;
+
+    closeMessageMenu();
+
+    if(message.pinned){
+
+      unpinMessage(message);
+
+      return;
+
+    }
+
+    pendingPinMessage =
+      message;
+
+    $("pinConfirmOverlay")
+      .classList.add("show");
+
+  }
+);
+
+
+$("confirmPin").addEventListener(
+  "click",
+  async () => {
+
+    if(!pendingPinMessage)
+      return;
+
+    const pinned =
+      messagesCache.filter(
+        m => m.pinned
+      );
+
+    if(pinned.length >= 3){
+
+      showToast(
+        "Maximum ni messages 3 zilizopiniwa."
+      );
+
+      closePinConfirm();
+
+      return;
+
+    }
+
+    try{
+
+      showLoader(
+        "Inapin message..."
+      );
+
+      await updateDoc(
+        doc(
+          db,
+          "chats",
+          CHAT_ID,
+          "messages",
+          pendingPinMessage.id
+        ),
+        {
+          pinned:true,
+
+          pinnedBy:
+            currentUser.uid,
+
+          pinnedAt:
+            serverTimestamp()
+        }
+      );
+
+      showToast(
+        "Message imepiniwa 📌"
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      showToast(
+        "Imeshindikana kupin."
+      );
+
+    }finally{
+
+      hideLoader();
+
+      closePinConfirm();
+
+    }
+
+  }
+);
+
+
+async function unpinMessage(message){
+
+  try{
+
+    await updateDoc(
+      doc(
+        db,
+        "chats",
+        CHAT_ID,
+        "messages",
+        message.id
+      ),
+      {
+        pinned:false,
+        pinnedBy:null,
+        pinnedAt:null
+      }
+    );
+
+    showToast(
+      "Message ime-unpin."
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    showToast(
+      "Imeshindikana ku-unpin."
+    );
+
+  }
+
+}
+
+
+function closePinConfirm(){
+
+  $("pinConfirmOverlay")
+    .classList.remove("show");
+
+  pendingPinMessage =
+    null;
+
+}
+
+
+$("cancelPin").addEventListener(
+  "click",
+  closePinConfirm
+);
+
+$("closePinConfirm").addEventListener(
+  "click",
+  closePinConfirm
+);
+
+
+/* =========================================================
+   PINNED BAR
+========================================================= */
+
+function updatePinnedBar(){
+
+  const pinned =
+    messagesCache.filter(
+      m =>
+        m.pinned &&
+        !deletedForMe.includes(m.id)
+    );
+
+  if(!pinned.length){
+
+    $("pinnedBar")
+      .classList.remove("show");
+
+    return;
+
+  }
+
+  const latest =
+    pinned[pinned.length - 1];
+
+  $("pinnedText")
+    .textContent =
+    messagePreview(latest);
+
+  $("pinnedBar")
+    .classList.add("show");
+
+  $("pinnedBar")
+    .dataset.messageId =
+    latest.id;
+
+}
+
+
+/* =========================================================
+   PINNED PANEL
+========================================================= */
+
+function openPinnedPanel(){
+
+  renderPinnedPanel();
+
+  $("pinnedOverlay")
+    .classList.add("show");
+
+}
+
+
+function closePinnedPanel(){
+
+  $("pinnedOverlay")
+    .classList.remove("show");
+
+}
+
+
+function renderPinnedPanel(){
+
+  const list =
+    $("pinnedList");
+
+  list.innerHTML =
+    "";
+
+  const pinned =
+    messagesCache
+      .filter(
+        m =>
+          m.pinned &&
+          !deletedForMe.includes(m.id)
+      )
+      .sort(
+        (a,b) => {
+
+          const aa =
+            a.pinnedAt?.seconds || 0;
+
+          const bb =
+            b.pinnedAt?.seconds || 0;
+
+          return bb - aa;
+
+        }
+      );
+
+  if(!pinned.length){
+
+    list.innerHTML = `
+      <div
+        style="
+        padding:35px 20px;
+        text-align:center;
+        color:var(--muted);
+        font-size:13px">
+
+        Hakuna pinned messages 📌
+
+      </div>
+    `;
+
+    return;
+
+  }
+
+  pinned.forEach(
+    message => {
+
+      const item =
+        document.createElement("div");
+
+      item.className =
+        "pinned-item";
+
+      const mine =
+        message.senderId ===
+        currentUser.uid;
+
+      const sender =
+        mine
+          ? "Wewe"
+          : (
+            partnerUser?.name ||
+            getDefaultPartnerName()
+          );
+
+      item.innerHTML = `
+
+        <div style="font-size:18px">
+          📌
+        </div>
+
+        <div class="pinned-item-main">
+
+          <div class="pinned-sender">
+            ${escapeHtml(sender)}
+          </div>
+
+          <div class="pinned-preview">
+            ${escapeHtml(
+              messagePreview(message)
+            )}
+          </div>
+
+          <div class="pinned-date">
+            Pinned
+            ${formatDate(message.pinnedAt)}
+            ${formatTime(message.pinnedAt)}
+          </div>
+
+        </div>
+
+        <button
+          class="unpin-btn"
+          title="Unpin">
+
+          ×
+
+        </button>
+      `;
+
+      const unpin =
+        item.querySelector(
+          ".unpin-btn"
+        );
+
+      unpin.addEventListener(
+        "click",
+        async e => {
+
+          e.stopPropagation();
+
+          await unpinMessage(
+            message
+          );
+
+        }
+      );
+
+      item.addEventListener(
+        "click",
+        () => {
+
+          closePinnedPanel();
+
+          scrollToMessage(
+            message.id
+          );
+
+        }
+      );
+
+      list.appendChild(
+        item
+      );
+
+    }
+  );
+
+}
+
+
+$("pinnedBar").addEventListener(
+  "click",
+  openPinnedPanel
+);
+
+$("pinnedMenuItem").addEventListener(
+  "click",
+  () => {
+
+    $("mainMenu")
+      .classList.remove("show");
+
+    openPinnedPanel();
+
+  }
+);
+
+$("closePinned").addEventListener(
+  "click",
+  closePinnedPanel
+);
+
+
+/* =========================================================
+   SCROLL TO MESSAGE
+========================================================= */
+
+function scrollToMessage(id){
+
+  const element =
+    document.querySelector(
+      `[data-message-id="${id}"]`
+    );
+
+  if(!element){
+
+    showToast(
+      "Message haipatikani."
+    );
+
+    return;
+
+  }
+
+  element.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+
+  const bubble =
+    element.querySelector(
+      ".bubble"
+    );
+
+  if(bubble){
+
+    bubble.style.transition =
+      "box-shadow .3s";
+
+    bubble.style.boxShadow =
+      "0 0 0 3px #25d366";
+
+    setTimeout(
+      () => {
+
+        bubble.style.boxShadow =
+          "";
+
+      },
+      1500
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   STAR
+========================================================= */
+
+$("starItem").addEventListener(
+  "click",
+  async () => {
+
+    if(!selectedMessage)
+      return;
+
+    const message =
+      selectedMessage;
+
+    closeMessageMenu();
+
+    const current =
+      message.starredBy?.[
+        currentUser.uid
+      ] === true;
+
+    const starredBy =
+      {
+        ...(message.starredBy || {})
+      };
+
+    if(current){
+
+      delete starredBy[
+        currentUser.uid
+      ];
+
+    }else{
+
+      starredBy[
+        currentUser.uid
+      ] = true;
+
+    }
+
+    try{
+
+      await updateDoc(
+        doc(
+          db,
+          "chats",
+          CHAT_ID,
+          "messages",
+          message.id
+        ),
+        {
+          starredBy
+        }
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      showToast(
+        "Star imeshindikana."
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   REACT
+========================================================= */
+
+$("reactItem").addEventListener(
+  "click",
+  async () => {
+
+    if(!selectedMessage)
+      return;
+
+    const message =
+      selectedMessage;
+
+    closeMessageMenu();
+
+    const emojis = [
+      "❤️",
+      "😂",
+      "😍",
+      "😢",
+      "😮",
+      "👍"
+    ];
+
+    const emoji =
+      prompt(
+        "Chagua reaction:\n" +
+        emojis.join(" ")
+      );
+
+    if(!emoji)
+      return;
+
+    const reactions =
+      {
+        ...(message.reactions || {})
+      };
+
+    const users =
+      {
+        ...(reactions[emoji] || {})
+      };
+
+    users[
+      currentUser.uid
+    ] = true;
+
+    reactions[emoji] =
+      users;
+
+    try{
+
+      await updateDoc(
+        doc(
+          db,
+          "chats",
+          CHAT_ID,
+          "messages",
+          message.id
+        ),
+        {
+          reactions
+        }
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      showToast(
+        "Reaction imeshindikana."
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   EDIT
+========================================================= */
+
+$("editItem").addEventListener(
+  "click",
+  () => {
+
+    if(!selectedMessage)
+      return;
+
+    editingMessage =
+      selectedMessage;
+
+    $("editInput").value =
+      selectedMessage.text || "";
+
+    $("messageMenu")
+      .classList.remove("show");
+
+    $("editOverlay")
+      .classList.add("show");
+
+  }
+);
+
+
+$("saveEdit").addEventListener(
+  "click",
+  async () => {
+
+    if(!editingMessage)
+      return;
+
+    const text =
+      $("editInput")
+        .value
+        .trim();
+
+    if(!text){
+
+      showToast(
+        "Ujumbe hauwezi kuwa empty."
+      );
+
+      return;
+
+    }
+
+    try{
+
+      await updateDoc(
+        doc(
+          db,
+          "chats",
+          CHAT_ID,
+          "messages",
+          editingMessage.id
+        ),
+        {
+          text:text,
+          edited:true
+        }
+      );
+
+      closeEdit();
+
+    }catch(error){
+
+      console.error(error);
+
+      showToast(
+        "Edit imeshindikana."
+      );
+
+    }
+
+  }
+);
+
+
+function closeEdit(){
+
+  $("editOverlay")
+    .classList.remove("show");
+
+  editingMessage =
+    null;
+
+}
+
+
+$("closeEdit").addEventListener(
+  "click",
+  closeEdit
+);
+
+$("cancelEdit").addEventListener(
+  "click",
+  closeEdit
+);
+
+
+/* =========================================================
+   DELETE FOR ME
+========================================================= */
+
+$("deleteMeItem").addEventListener(
+  "click",
+  () => {
+
+    if(!selectedMessage)
+      return;
+
+    deletingMessage =
+      selectedMessage;
+
+    $("deleteText")
+      .textContent =
+      "Ujumbe huu utaondolewa kwako tu.";
+
+    $("messageMenu")
+      .classList.remove("show");
+
+    $("deleteOverlay")
+      .classList.add("show");
+
+  }
+);
+
+
+/* =========================================================
+   DELETE EVERYONE
+========================================================= */
+
+$("deleteEveryoneItem").addEventListener(
+  "click",
+  async () => {
+
+    if(!selectedMessage)
+      return;
+
+    const message =
+      selectedMessage;
+
+    closeMessageMenu();
+
+    try{
+
+      await updateDoc(
+        doc(
+          db,
+          "chats",
+          CHAT_ID,
+          "messages",
+          message.id
+        ),
+        {
+          text:"",
+          imageUrl:null,
+          voiceUrl:null,
+          voiceDuration:0,
+          deletedForEveryone:true
+        }
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      showToast(
+        "Delete imeshindikana."
+      );
+
+    }
+
+  }
+);
+
+
+$("deleteForMe").addEventListener(
+  "click",
+  () => {
+
+    if(!deletingMessage)
+      return;
+
+    if(
+      !deletedForMe.includes(
+        deletingMessage.id
+      )
+    ){
+
+      deletedForMe.push(
+        deletingMessage.id
+      );
+
+    }
+
+    localStorage.setItem(
+      "yg_deleted_for_me",
+      JSON.stringify(
+        deletedForMe
+      )
+    );
+
+    closeDelete();
+
+    renderMessages();
+
+    updatePinnedBar();
+
+    renderPinnedPanel();
+
+    showToast(
+      "Ujumbe umefutwa kwako."
+    );
+
+  }
+);
+
+
+function closeDelete(){
+
+  $("deleteOverlay")
+    .classList.remove("show");
+
+  deletingMessage =
+    null;
+
+}
+
+
+$("closeDelete").addEventListener(
+  "click",
+  closeDelete
+);
+
+$("cancelDelete").addEventListener(
+  "click",
+  closeDelete
+);
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+$("searchBtn").addEventListener(
+  "click",
+  () => {
+
+    $("searchBox")
+      .classList.add("show");
+
+    $("searchInput")
+      .focus();
+
+  }
+);
+
+
+$("closeSearch").addEventListener(
+  "click",
+  () => {
+
+    $("searchBox")
+      .classList.remove("show");
+
+    $("searchInput")
+      .value =
+      "";
+
+    $("searchCount")
+      .textContent =
+      "0";
+
+    renderMessages();
+
+  }
+);
+
+
+$("searchInput").addEventListener(
+  "input",
+  () => {
+
+    const value =
+      $("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+    if(!value){
+
+      $("searchCount")
+        .textContent =
+        "0";
+
+      renderMessages();
+
+      return;
+
+    }
+
+    const matches =
+      getVisibleMessages()
+        .filter(
+          m =>
+            (
+              m.text || ""
+            )
+            .toLowerCase()
+            .includes(value)
+        );
+
+    $("searchCount")
+      .textContent =
+      matches.length;
+
+    const chat =
+      $("chat");
+
+    chat.innerHTML =
+      "";
+
+    if(!matches.length){
+
+      chat.innerHTML = `
+        <div class="empty-chat">
+          Hakuna ujumbe uliopatikana 🔍
+        </div>
+      `;
+
+      return;
+
+    }
+
+    matches.forEach(
+      m => {
+
+        chat.appendChild(
+          createMessageElement(m)
+        );
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================================================
+   MAIN MENU
+========================================================= */
+
+$("menuBtn").addEventListener(
+  "click",
+  e => {
+
+    e.stopPropagation();
+
+    const menu =
+      $("mainMenu");
+
+    menu.classList.toggle(
+      "show"
+    );
+
+    const rect =
+      $("menuBtn")
+        .getBoundingClientRect();
+
+    menu.style.top =
+      (
+        rect.bottom + 5
+      ) + "px";
+
+    menu.style.right =
+      "8px";
+
+    menu.style.left =
+      "auto";
+
+  }
+);
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+$("profileMenuItem").addEventListener(
+  "click",
+  () => {
+
+    $("mainMenu")
+      .classList.remove("show");
+
+    if(myProfile)
+      renderMyProfile(myProfile);
+
+    $("profileOverlay")
+      .classList.add("show");
+
+  }
+);
+
+
+$("closeProfile").addEventListener(
+  "click",
+  () => {
+
+    $("profileOverlay")
+      .classList.remove("show");
+
+  }
+);
+
+
+$("profileOverlay").addEventListener(
+  "click",
+  e => {
+
+    if(
+      e.target ===
+      $("profileOverlay")
+    ){
+
+      $("profileOverlay")
+        .classList.remove("show");
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   CHANGE NAME
+========================================================= */
+
+$("editProfileName").addEventListener(
+  "click",
+  async () => {
+
+    const current =
+      $("profileNameValue")
+        .textContent;
+
+    const name =
+      prompt(
+        "Andika jina lako:",
+        current
+      );
+
+    if(!name)
+      return;
+
+    const clean =
+      name.trim();
+
+    if(!clean)
+      return;
+
+    try{
+
+      await updateDoc(
+        doc(
+          db,
+          "users",
+          currentUser.uid
+        ),
+        {
+          name:clean,
+
+          relationship:
+            getMyRelationship()
+        }
+      );
+
+      showToast(
+        "Jina limebadilishwa."
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      showToast(
+        "Imeshindikana kubadili jina."
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   PROFILE PHOTO
+========================================================= */
+
+$("changePhotoBtn").addEventListener(
+  "click",
+  () => {
+
+    $("fileInput").dataset.mode =
+      "profile";
+
+    $("fileInput").click();
+
+  }
+);
+
+
+$("profileAvatar").addEventListener(
+  "click",
+  () => {
+
+    const src =
+      $("profileAvatar").src;
+
+    if(
+      src &&
+      src !==
+      window.location.href
+    ){
+
+      openImage(src);
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+$("notificationsToggle").addEventListener(
+  "change",
+  async () => {
+
+    try{
+
+      await updateDoc(
+        doc(
+          db,
+          "users",
+          currentUser.uid
+        ),
+        {
+          notificationsEnabled:
+            $("notificationsToggle")
+              .checked,
+
+          relationship:
+            getMyRelationship()
+        }
+      );
+
+      showToast(
+        $("notificationsToggle").checked
+          ? "Notifications ON 🔔"
+          : "Notifications OFF 🔕"
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   THEME
+========================================================= */
+
+function applyTheme(){
+
+  const dark =
+    localStorage.getItem(
+      "yg_theme"
+    ) === "dark";
+
+  document.body.classList.toggle(
+    "dark",
+    dark
+  );
+
+  $("themeBtn").textContent =
+    dark
+      ? "☀️"
+      : "🌙";
+
+  $("themeMenuItem").textContent =
+    dark
+      ? "☀️ Light mode"
+      : "🌙 Dark mode";
+
+}
+
+
+function toggleTheme(){
+
+  const dark =
+    document.body.classList.contains(
+      "dark"
+    );
+
+  localStorage.setItem(
+    "yg_theme",
+    dark
+      ? "light"
+      : "dark"
+  );
+
+  applyTheme();
+
+}
+
+
+$("themeBtn").addEventListener(
+  "click",
+  toggleTheme
+);
+
+
+$("themeMenuItem").addEventListener(
+  "click",
+  () => {
+
+    $("mainMenu")
+      .classList.remove("show");
+
+    toggleTheme();
+
+  }
+);
+
+applyTheme();
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+$("logoutMenuItem").addEventListener(
+  "click",
+  async () => {
+
+    $("mainMenu")
+      .classList.remove("show");
+
+    try{
+
+      if(currentUser){
+
+        await updateDoc(
+          doc(
+            db,
+            "users",
+            currentUser.uid
+          ),
+          {
+            online:false,
+
+            lastSeen:
+              serverTimestamp()
+          }
+        ).catch(
+          () => {}
+        );
+
+      }
+
+      await signOut(auth);
+
+    }catch(error){
+
+      console.error(error);
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   IMAGE VIEWER
+========================================================= */
+
+function openImage(url){
+
+  $("viewerImage").src =
+    url;
+
+  $("imageViewer")
+    .classList.add("show");
+
+}
+
+
+$("closeViewer").addEventListener(
+  "click",
+  () => {
+
+    $("imageViewer")
+      .classList.remove("show");
+
+    $("viewerImage").src =
+      "";
+
+  }
+);
+
+
+/* =========================================================
+   CLOSE MENUS
+========================================================= */
+
+document.addEventListener(
+  "click",
+  e => {
+
+    if(
+      !e.target.closest("#mainMenu") &&
+      !e.target.closest("#menuBtn")
+    ){
+
+      $("mainMenu")
+        .classList.remove("show");
+
+    }
+
+    if(
+      !e.target.closest("#messageMenu")
+    ){
+
+      $("messageMenu")
+        .classList.remove("show");
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   EMOJI
+========================================================= */
+
+$("emojiBtn").addEventListener(
+  "click",
+  () => {
+
+    const emojis = [
+      "😀",
+      "😂",
+      "😍",
+      "😘",
+      "❤️",
+      "🥰",
+      "😊",
+      "😭",
+      "😢",
+      "😎",
+      "👍",
+      "🙏",
+      "🔥",
+      "💚"
+    ];
+
+    const emoji =
+      prompt(
+        "Chagua emoji:\n" +
+        emojis.join(" ")
+      );
+
+    if(emoji){
+
+      $("messageInput")
+        .value +=
+        emoji;
+
+      $("messageInput")
+        .focus();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+function scrollToBottom(
+  smooth=true
+){
+
+  const chat =
+    $("chat");
+
+  chat.scrollTo({
+
+    top:
+      chat.scrollHeight,
+
+    behavior:
+      smooth
+        ? "smooth"
+        : "auto"
+
+  });
+
+}
+
+
+/* =========================================================
+   PARTNER TYPING
+========================================================= */
+
+function setupPartnerTyping(){
+
+  if(unsubscribeTyping)
+    unsubscribeTyping();
+
+  if(!partnerUser?.uid){
+
+    setTimeout(
+      setupPartnerTyping,
+      1000
+    );
+
+    return;
+
+  }
+
+  unsubscribeTyping =
+    onSnapshot(
+      doc(
+        db,
+        "chats",
+        CHAT_ID
+      ),
+      snap => {
+
+        if(!snap.exists()){
+
+          $("typing")
+            .classList.remove("show");
+
+          return;
+
+        }
+
+        const data =
+          snap.data();
+
+        const partnerTyping =
+          data[
+            `typing_${partnerUser.uid}`
+          ];
+
+        $("typing")
+          .classList.toggle(
+            "show",
+            !!partnerTyping
+          );
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   MARK AS SEEN
+========================================================= */
+
+async function markMessagesAsSeen(){
+
+  if(
+    document.visibilityState !==
+    "visible"
+  )
+    return;
+
+  if(!currentUser)
+    return;
+
+  const unseen =
+    messagesCache.filter(
+      m =>
+        m.senderId !==
+          currentUser.uid &&
+        !m.seen &&
+        !deletedForMe.includes(m.id)
+    );
+
+  for(
+    const message of unseen
+  ){
+
+    try{
+
+      await updateDoc(
+        doc(
+          db,
+          "chats",
+          CHAT_ID,
+          "messages",
+          message.id
+        ),
+        {
+          seen:true
+        }
+      );
+
+    }catch(e){}
+
+  }
+
+}
+
+
+document.addEventListener(
+  "visibilitychange",
+  markMessagesAsSeen
+);
+
+
+setInterval(
+  markMessagesAsSeen,
+  2500
+);
+
+
+/* =========================================================
+   INITIAL LOAD
+========================================================= */
+
+window.addEventListener(
+  "load",
+  () => {
+
+    applyTheme();
+
+  }
+);
+
+</script></body>
+</html>
