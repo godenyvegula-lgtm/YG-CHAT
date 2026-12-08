@@ -2,7 +2,7 @@
    - Inahifadhi "app shell" ili app ipakie haraka na ifunguke hata mtandao ukiwa dhaifu
    - Haigusi Firebase/Cloudinary API (ujumbe unabaki live)
    Ukibadilisha index.html, badilisha namba ya VERSION ili wateja wapate toleo jipya. */
-const VERSION = "daftari-v2";
+const VERSION = "daftari-v3";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", event => {
