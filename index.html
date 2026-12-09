@@ -9,9 +9,6 @@
 <meta name="apple-mobile-web-app-title" content="Daftari">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Daftari</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -271,15 +268,6 @@ textarea.sfield{min-height:130px;resize:vertical;line-height:1.5}
 #shield.show{display:flex}
 #shield .brand{margin:0}
 #shield b{font-size:22px;font-weight:800}
-/* BANNER YA KUSAKINISHA */
-#installBar{position:fixed;left:12px;right:12px;bottom:calc(14px + var(--safe-b));z-index:900;display:none;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:20px;background:#2a2336;color:#f1ecf5;box-shadow:0 12px 40px rgba(0,0,0,.45);border:1px solid #3d3350;max-width:520px;margin:0 auto}
-#installBar.show{display:flex}
-#installBar .ii{width:44px;height:44px;border-radius:13px;flex-shrink:0;background:linear-gradient(135deg,#7a4cff,#ff5e7e);display:grid;place-items:center;font-size:22px}
-#installBar .it{flex:1;min-width:0;font-size:13px;line-height:1.35}
-#installBar .it b{display:block;font-size:14px}
-#installBar .it span{color:#a79bb5;font-size:12px}
-#installBar .ib{padding:10px 16px;border-radius:14px;background:linear-gradient(135deg,#ff5e7e,#ff7f6a);color:#fff;font-weight:700;font-size:13px;flex-shrink:0}
-#installBar .ix{width:30px;height:30px;color:#a79bb5;font-size:18px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -372,12 +360,6 @@ textarea.sfield{min-height:130px;resize:vertical;line-height:1.5}
 <div id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 <div id="viewer"><button id="viewerX" aria-label="Funga"></button><img id="viewerImg" alt=""></div>
 <div id="loader"><div class="lbox"><div class="spin"></div><div id="loaderTxt">Subiri...</div></div></div>
-<div id="installBar">
-  <div class="ii">📒</div>
-  <div class="it"><b>Sakinisha Daftari</b><span id="installHint">Ifungue kama app kamili kwenye simu yako</span></div>
-  <button class="ib" id="installBtn" type="button">Sakinisha</button>
-  <button class="ix" id="installX" type="button" aria-label="Funga">✕</button>
-</div>
 <div id="toast"></div>
 <div id="shield"><div class="brand">📒</div><b>Daftari</b></div>
 <input id="file" type="file" accept="image/*">
@@ -453,7 +435,6 @@ let typingShown = false, typingHideT = null, lastTypingVal = null, lastTypingWri
 let currentAudio = null;
 const seenInFlight = new Set();
 const expiredShown = new Set(), expiredTried = new Set();
-let deferredInstall = null;
 
 /* PIN state */
 let pinBuf = "", pinMode = "unlock", pinTmp = "", pinReal = "";
@@ -518,17 +499,12 @@ function isOnline(u){
   const d = toDate(u.lastSeen);
   return !d || Date.now() - d.getTime() < 150000;
 }
-async function neutralNotify(){
+/* Arifa: bila service worker, zinafanya kazi kwenye desktop tu. Android Chrome haikubali new Notification(). */
+function neutralNotify(){
   if (document.visibilityState === "visible") return;
   if (myProfile?.notificationsEnabled === false) return;
   if (!("Notification" in window) || Notification.permission !== "granted") return;
-  const opts = { body: "Kuna kumbukumbu mpya 📒", tag: "daftari", icon: "icon-192.png" };
-  /* Android Chrome haikubali new Notification(); inahitaji service worker */
-  try {
-    const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null;
-    if (reg){ await reg.showNotification("Daftari", opts); return; }
-  } catch {}
-  try { new Notification("Daftari", opts); } catch {}
+  try { new Notification("Daftari", { body: "Kuna kumbukumbu mpya 📒", tag: "daftari" }); } catch {}
 }
 function randomPass(){
   const a = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -561,7 +537,7 @@ applyTheme();
 
 /* screens */
 const SCREENS = ["boot", "link", "pin", "decoy", "app"];
-function showScreen(n){ SCREENS.forEach(s => { $(s).style.display = s === n ? "flex" : "none"; }); screen = n; updateInstallBar(); }
+function showScreen(n){ SCREENS.forEach(s => { $(s).style.display = s === n ? "flex" : "none"; }); screen = n; }
 function showHome(){ appView = "home"; $("home").style.display = "flex"; $("chatView").style.display = "none"; }
 function showChatView(){ appView = "chat"; $("home").style.display = "none"; $("chatView").style.display = "flex"; }
 
@@ -588,36 +564,15 @@ function tripleTap(node, fn){
   });
 }
 
-/* ================= PWA: install + service worker ================= */
-const isStandalone = () => window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-let installDismissed = false;
-try { installDismissed = sessionStorage.getItem("yg_inst_x") === "1"; } catch {}
-/* Banner inaonekana tu kwenye skrini ya kuingia na ya PIN, si kwenye hadithi wala ndani ya app */
-function updateInstallBar(){
-  const bar = $("installBar"); if (!bar) return;
-  const canShow = !isStandalone() && !installDismissed && (screen === "link" || screen === "pin") && (deferredInstall || isIOS);
-  if (canShow){
-    $("installHint").textContent = deferredInstall ? "Ifungue kama app kamili kwenye simu yako" : "Bonyeza Share kisha 'Add to Home Screen'";
-    $("installBtn").style.display = deferredInstall ? "" : "none";
-  }
-  bar.classList.toggle("show", !!canShow);
+/* ================= SAFISHA SERVICE WORKER YA ZAMANI =================
+   App haitumii tena service worker wala manifest. Simu zilizokuwa na SW ya zamani
+   zinajisafisha zenyewe hapa. Ukishapakia toleo hili, subiri watumiaji wafungue app
+   mara moja wakiwa online kabla ya kufuta sw.js kwenye GitHub. */
+if ("serviceWorker" in navigator){
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
 }
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; updateInstallBar(); });
-window.addEventListener("appinstalled", () => { deferredInstall = null; updateInstallBar(); toast("Daftari imesakinishwa 📲"); });
-async function installApp(){
-  if (!deferredInstall){
-    toast(isIOS ? "Bonyeza Share kisha 'Add to Home Screen'." : "Fungua menu ya Chrome (⋮) kisha 'Install app' au 'Add to Home screen'.");
-    return;
-  }
-  holdLock(60000);
-  const p = deferredInstall; deferredInstall = null; updateInstallBar();
-  try { p.prompt(); await p.userChoice; } catch {}
-}
-$("installBtn").addEventListener("click", installApp);
-$("installX").addEventListener("click", () => { installDismissed = true; try { sessionStorage.setItem("yg_inst_x", "1"); } catch {} updateInstallBar(); });
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(e => console.warn("sw", e)); });
+if (window.caches){
+  caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
 
 /* ================= PIN: hashing & storage ================= */
@@ -1200,7 +1155,6 @@ function openMainMenu(){
       body.appendChild(actionItem("⭐", "Ujumbe wenye nyota", () => openListSheet("starred")));
       body.appendChild(actionItem("⏳", "Ujumbe unaojifuta", openDisappearSheet));
     }
-    if (!isStandalone()) body.appendChild(actionItem("📲", "Sakinisha app", installApp));
     body.appendChild(actionItem("⚙️", "Mipangilio", () => openSettings()));
     body.appendChild(actionItem(dark ? "☀️" : "🌙", dark ? "Hali ya mwanga" : "Hali ya giza", toggleTheme));
     body.appendChild(actionItem("🔒", "Funga sasa", lockNow));
