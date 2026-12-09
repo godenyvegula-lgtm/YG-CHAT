@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="Daftari">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Daftari</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -500,11 +503,17 @@ function isOnline(u){
   return !d || Date.now() - d.getTime() < 150000;
 }
 /* Arifa: bila service worker, zinafanya kazi kwenye desktop tu. Android Chrome haikubali new Notification(). */
-function neutralNotify(){
+async function neutralNotify(){
   if (document.visibilityState === "visible") return;
   if (myProfile?.notificationsEnabled === false) return;
   if (!("Notification" in window) || Notification.permission !== "granted") return;
-  try { new Notification("Daftari", { body: "Kuna kumbukumbu mpya 📒", tag: "daftari" }); } catch {}
+  const opts = { body: "Kuna kumbukumbu mpya 📒", tag: "daftari", icon: "icon-192.png" };
+  /* Android Chrome haikubali new Notification(); inahitaji service worker */
+  try {
+    const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null;
+    if (reg){ await reg.showNotification("Daftari", opts); return; }
+  } catch {}
+  try { new Notification("Daftari", opts); } catch {}
 }
 function randomPass(){
   const a = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -564,15 +573,9 @@ function tripleTap(node, fn){
   });
 }
 
-/* ================= SAFISHA SERVICE WORKER YA ZAMANI =================
-   App haitumii tena service worker wala manifest. Simu zilizokuwa na SW ya zamani
-   zinajisafisha zenyewe hapa. Ukishapakia toleo hili, subiri watumiaji wafungue app
-   mara moja wakiwa online kabla ya kufuta sw.js kwenye GitHub. */
-if ("serviceWorker" in navigator){
-  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
-}
-if (window.caches){
-  caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+/* ================= SERVICE WORKER (bila cache, kwa ajili ya kusakinisha na arifa) ================= */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(e => console.warn("sw", e)); });
 }
 
 /* ================= PIN: hashing & storage ================= */
